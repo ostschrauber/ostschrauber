@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simson 60-km/h-Check</title>
+<meta name="claude:search" content="60-km/h-Check für Simson-Mopeds: Modell, erste Zulassung, Papiere, Bundesland, Zustand und Führerschein auswählen, und ein Verkehrsschild zeigt, ob 60 km/h erlaubt sind. Mit der DDR-Regel aus § 76 Nr. 8 FeV (Stichtag 28.02.1992), der Reimport-Regel von 2026 mit Stand der Bundesländer und den nächsten Schritten. Nur Orientierung, keine Rechtsberatung.">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+/* VOICE: Werkstatt-Kumpel, knapp, ehrlich, mit klarem Hinweis auf die Grenzen
+   IDEA: das Tempo-Schild am Straßenrand, das dir sagt, was für dein Moped gilt
+   PICTURE: großes rundes Verkehrsschild mit der Zahl, darunter eine Ampel-Plakette
+   COLOUR and TYPE: Weiß, Star-Blau als Feld, Signalrot als Akzent und Schildrand; Barlow Condensed + Barlow
+   LAYOUT: Kopfleiste wie bei den anderen Rechnern, Fragen links, Schild und Antwort rechts, darunter Regeln und Bundesländer */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1522);--ink:light-dark(#14202f,#e8eef6);--mute:light-dark(#566375,#9fb0c4);
+--blue:light-dark(#1f4f9c,#2a5fb5);--blueDeep:light-dark(#173c78,#16284a);--field:light-dark(#eef3fa,#162236);
+--line:light-dark(#d5deea,#26354d);--red:#e2382b;--ok:light-dark(#1d6b45,#6fd3a0);--warn:light-dark(#9a3412,#ffb38a);
+--warnBg:light-dark(#fff1e8,#2b1a12);--okBg:light-dark(#e9f6ef,#11281d);--amber:light-dark(#8a5a00,#ffd27a);--amberBg:light-dark(#fff7e0,#2a2310)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand{font-family:"Barlow Condensed",Barlow,sans-serif}
+a{color:inherit}
+.top{background:var(--blueDeep);color:#fff;padding:12px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}
+.brand{font-size:26px;font-weight:700;text-decoration:none;letter-spacing:.3px}
+.brand span{color:#ff8a7f}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+.top nav a{text-decoration:none;opacity:.85;padding:8px 0}.top nav a[aria-current]{opacity:1;border-bottom:2px solid #ff8a7f}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:var(--blue);color:#fff;padding-bottom:clamp(90px,10vw,130px)}
+.hero h1{font-size:clamp(34px,5vw,50px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+.hero p{margin:0;max-width:64ch;opacity:.92}
+.calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(18px,3vw,36px);margin-top:calc(-1*clamp(70px,8vw,110px));background:var(--bg);border-radius:18px;padding:clamp(16px,3vw,32px);box-shadow:0 18px 50px rgba(10,25,50,.18);border:1px solid var(--line)}
+@media(max-width:820px){.calc{grid-template-columns:minmax(0,1fr)}}
+.res{position:sticky;top:16px;align-self:start;display:flex;flex-direction:column;gap:12px}
+@media(max-width:820px){.res{position:static}}
+fieldset{border:0;margin:0 0 18px;padding:0}
+legend{font-family:"Barlow Condensed",sans-serif;font-size:21px;font-weight:700;margin-bottom:8px}
+label{display:block;font-size:14px;color:var(--mute);font-weight:500}
+select{width:100%;font:inherit;font-size:17px;min-height:46px;margin-top:4px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink)}
+select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.hint{font-size:14px;color:var(--mute);margin:6px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--field);color:var(--ink);font:600 15px/1.25 Barlow,sans-serif;cursor:pointer;text-align:left}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.chips.list{flex-direction:column}
+.chips.list .chip{border-radius:12px;width:100%}
+.chip small{display:block;font-weight:400;font-size:13px;opacity:.85}
+.sign{width:min(100%,260px);margin:0 auto;display:block}
+.pill{display:inline-block;align-self:center;padding:6px 14px;border-radius:999px;font-weight:600;font-size:15px}
+.pill.go{background:var(--okBg);color:var(--ok)}.pill.maybe{background:var(--amberBg);color:var(--amber)}.pill.no{background:var(--warnBg);color:var(--warn)}
+.res h2{font-size:clamp(28px,3.4vw,36px);line-height:1.05;margin:0;text-align:center;text-wrap:balance}
+.box{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px}
+.box h3{margin:0 0 6px;font-size:19px}
+.box ul,.box ol{margin:0;padding-left:20px}.box li{margin:4px 0}
+.disc{font-size:13px;color:var(--mute);border-left:3px solid var(--red);padding:2px 0 2px 10px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--blue);background:var(--blue);color:#fff;font:600 16px Barlow,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+@media(max-width:820px){.info{grid-template-columns:minmax(0,1fr)}}
+.info h2{font-size:32px;line-height:1.05;margin:0 0 10px}
+blockquote{margin:10px 0;padding:10px 14px;background:var(--field);border-radius:10px;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+tr.hl td{background:var(--field);font-weight:600}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.dot.impl{background:var(--ok)}.dot.pending{background:#e0a100}.dot.none{background:var(--mute)}
+.src{font-size:13px;color:var(--mute)}
+footer{background:var(--blueDeep);color:#cfd9e8;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">ost<span>schrauber</span></a>
+  <nav aria-label="Hauptmenü"><a href="../anleitungen/index.html">Anleitungen</a><a href="../rechner/index.html" aria-current="page">Rechner</a><a href="../lexikon/index.html">Lexikon</a><a href="../checklisten/index.html">Checklisten</a></nav>
+</header>
+
+<section class="band hero">
+  <div class="wrap">
+    <h1>60-km/h-Check: Fährt die Simson legal 60?</h1>
+    <p>Für deine eigene Simson oder vor dem Kauf: Ein paar kurze Fragen, dann zeigt dir das Schild, was gilt. Mit der DDR-Regel, der neuen Reimport-Regel von 2026 und dem, was du als Nächstes tun musst.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap calc">
+    <form id="f" autocomplete="off" onsubmit="return false">
+      <fieldset>
+        <legend data-t="Dein Moped">1. Dein Moped</legend>
+        <label for="model">Modell</label>
+        <select id="model"></select>
+        <p class="hint" id="modelHint"></p>
+      </fieldset>
+      <fieldset id="dateBox">
+        <legend data-t="Wann kam es erstmals auf die Straße?">2. Wann kam es erstmals auf die Straße?</legend>
+        <div class="chips" id="date" role="group" aria-label="Erstes Inverkehrbringen"></div>
+        <p class="hint">Gemeint ist die erste Zulassung oder Auslieferung, nicht das Baujahr. Das Datum steht in den DDR-Papieren oder in ausländischen Zulassungspapieren.</p>
+      </fieldset>
+      <fieldset>
+        <legend data-t="Welche Papiere hast du?">3. Welche Papiere hast du?</legend>
+        <div class="chips list" id="papers" role="group" aria-label="Papiere"></div>
+      </fieldset>
+      <fieldset id="landBox" hidden>
+        <legend data-t="Dein Bundesland">4. Dein Bundesland</legend>
+        <label for="land">Wo ist das Moped gemeldet?</label>
+        <select id="land"></select>
+        <p class="hint" id="landHint"></p>
+      </fieldset>
+      <fieldset>
+        <legend data-t="Ist es im Serienzustand?">4. Ist es im Serienzustand?</legend>
+        <div class="chips" id="serie" role="group" aria-label="Serienzustand"></div>
+        <p class="hint">Also Original-Zylinder, Original-Auspuff und Serien-Übersetzung. Ob deine Übersetzung passt, prüfst du mit dem <a href="uebersetzung.html">Übersetzungsrechner</a>.</p>
+      </fieldset>
+      <fieldset>
+        <legend data-t="Dein Führerschein">5. Dein Führerschein</legend>
+        <div class="chips list" id="lic" role="group" aria-label="Führerschein"></div>
+      </fieldset>
+    </form>
+
+    <div class="res" aria-live="polite">
+      <svg class="sign" viewBox="0 0 220 220" role="img" aria-labelledby="signT">
+        <title id="signT">Verkehrsschild mit der erlaubten Geschwindigkeit</title>
+        <ellipse cx="110" cy="212" rx="70" ry="6" fill="#000" opacity=".12"/>
+        <circle cx="110" cy="106" r="100" fill="#ffffff" stroke="#9aa6b5" stroke-width="2"/>
+        <circle cx="110" cy="106" r="86" fill="#ffffff" stroke="#e2382b" stroke-width="22"/>
+        <text id="signNum" x="110" y="106" text-anchor="middle" dominant-baseline="central" font-family="Barlow Condensed, Barlow, sans-serif" font-weight="700" font-size="92" fill="#111">60</text>
+      </svg>
+      <span class="pill go" id="pill">Erlaubt</span>
+      <h2 id="head">Ja, 60 km/h sind erlaubt</h2>
+      <div class="box" id="whyBox"><h3>Warum</h3><ul id="why"></ul></div>
+      <div class="box" id="stepBox"><h3>Was du jetzt tun solltest</h3><ol id="steps"></ol></div>
+      <p class="disc">Nur zur Orientierung, keine Rechtsberatung. Verbindlich entscheidet deine Zulassungsstelle. Stand der Regeln: Dezember 2026.</p>
+      <div class="actions"><button type="button" class="btn" id="copy">Ergebnis kopieren</button><button type="button" class="btn ghost" id="reset">Neu starten</button><span class="hint" id="copied" role="status"></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap info">
+    <div>
+      <h2>Warum dürfen Simsons überhaupt 60 fahren?</h2>
+      <p>In der DDR durften Kleinkrafträder bis 60 km/h schnell sein. Der Einigungsvertrag hat diesen Status mitgenommen, und heute steht er in der Fahrerlaubnis-Verordnung. Dort heißt es in § 76 Nr. 8, dass als Kleinkrafträder der Klasse AM auch gelten:</p>
+      <blockquote>„Kleinkrafträder und Fahrräder mit Hilfsmotor im Sinne der Vorschriften der Deutschen Demokratischen Republik, wenn sie bis zum 28. Februar 1992 erstmals in den Verkehr gekommen sind.“</blockquote>
+      <p>Heißt für dich: Eine Schwalbe, S50, S51, Star oder Habicht, die bis zu diesem Stichtag erstmals zugelassen war, darfst du mit Klasse AM (ab 15) oder dem Autoführerschein mit 60 km/h fahren. Sie braucht kein großes Kennzeichen, aber ein gültiges <strong>Versicherungskennzeichen</strong>, das jedes Jahr zum 1. März wechselt.</p>
+      <p><strong>Nicht dazu gehören</strong> Sperber, S70, S83 und SR80. Das sind Leichtkrafträder, für die du Klasse A1 oder B196 brauchst.</p>
+      <p><strong>Vorsicht bei Umbauten:</strong> Ein Tuningzylinder, ein anderer Auspuff oder eine deutlich längere Übersetzung können die Betriebserlaubnis erlöschen lassen. Dann hilft dir auch der Stichtag nichts.</p>
+      <p class="src">Quelle: <a href="https://www.gesetze-im-internet.de/fev_2010/__76.html">§ 76 FeV auf gesetze-im-internet.de</a></p>
+    </div>
+    <div>
+      <h2>Reimporte: Was sich 2026 geändert hat</h2>
+      <p>Simsons, die damals in Länder wie Polen, Ungarn oder Tschechien exportiert wurden und später zurückkamen, durften lange nur 45 km/h fahren. Am 14. August 2026 hat das Bundesverkehrsministerium entschieden, dass auch sie unter die 60-km/h-Regel fallen können, wenn drei Dinge stimmen:</p>
+      <ol>
+        <li>Das Moped entspricht einem in der DDR genehmigten Typ.</li>
+        <li>Es kam spätestens am 28. Februar 1992 erstmals in Verkehr.</li>
+        <li>Es ist verkehrssicher.</li>
+      </ol>
+      <p>Das stellt ein Prüfer von TÜV, DEKRA, GTÜ oder KÜS in einem Gutachten nach § 21 StVZO fest. Danach erteilt die Zulassungsstelle die Betriebserlaubnis. Umsetzen müssen das die Bundesländer, und die sind unterschiedlich weit:</p>
+      <table>
+        <thead><tr><th>Bundesland</th><th>Stand</th></tr></thead>
+        <tbody id="landTbl"></tbody>
+      </table>
+      <p class="hint">Stand unserer Recherche: Dezember 2026. Das ändert sich gerade schnell, frag vor dem Gutachten kurz bei deiner Zulassungsstelle nach.</p>
+      <p class="src">Quellen: <a href="https://www.bmv.de/SharedDocs/DE/Pressemitteilungen/2026/076-hirte-gleichstellung-simson.html">Bundesverkehrsministerium, Pressemitteilung 076/2026</a>, <a href="https://www.radiodresden.de/beitrag/simsons-duerfen-ab-sofort-bis-zu-60-sachen-fahren-894470/">Radio Dresden zum Erlass in Sachsen</a>, <a href="https://www.mdr.de/nachrichten/sachsen-anhalt/ddr-re-import-freigabe-102,simson-motorrad-100.html">MDR zu Sachsen-Anhalt</a>, Länderübersicht nach <a href="https://area-s51.de/pages/simson-reimport-60-kmh-bundeslaender">Area S51</a>. Infos zum Nachweis der DDR-Betriebserlaubnis beim <a href="https://www.kba.de/DE/Themen/Typgenehmigung/Informationen_TGV/Auskuenfte_ABE/auskuenfte_node.html">Kraftfahrt-Bundesamt</a>.</p>
+      <div class="box" style="margin-top:14px"><h3>Papiere weg?</h3><p style="margin:0">Unsere Schritt-für-Schritt-Anleitung <a href="../anleitungen/kba-papiere.html">„KBA-Papiere selbst beantragen“</a> (erscheint bald) zeigt dir, wie du das selbst erledigst. Du brauchst dafür keinen bezahlten Vermittler.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap"><span>ostschrauber.de · Werkzeuge und Anleitungen für Simson-Schrauber</span><span><a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></span></div>
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+// kind: kkr = DDR-Kleinkraftrad/Moped (bis 50 ccm, Klasse AM), lkr = Leichtkraftrad (Klasse A1)
+const MODELS=[
+ {g:"Frühe Mopeds",id:"sr1",n:"SR1",kind:"kkr",v:45},
+ {g:"Frühe Mopeds",id:"sr2",n:"SR2 / SR2E",kind:"kkr",v:45},
+ {g:"Frühe Mopeds",id:"kr50",n:"KR50 (Roller)",kind:"kkr",v:50},
+ {g:"Vogelserie",id:"spatz",n:"Spatz (SR4-1)",kind:"kkr",v:50},
+ {g:"Vogelserie",id:"star",n:"Star (SR4-2)",kind:"kkr",v:60},
+ {g:"Vogelserie",id:"sperber",n:"Sperber (SR4-3)",kind:"lkr",v:75},
+ {g:"Vogelserie",id:"habicht",n:"Habicht (SR4-4)",kind:"kkr",v:60},
+ {g:"Vogelserie",id:"kr51",n:"Schwalbe KR51 / KR51/1",kind:"kkr",v:60},
+ {g:"Vogelserie",id:"kr512",n:"Schwalbe KR51/2",kind:"kkr",v:60},
+ {g:"S-Reihe",id:"s50",n:"S50",kind:"kkr",v:60},
+ {g:"S-Reihe",id:"s51",n:"S51",kind:"kkr",v:60},
+ {g:"S-Reihe",id:"s53",n:"S53",kind:"kkr",v:60,late:true},
+ {g:"S-Reihe",id:"s70",n:"S70",kind:"lkr",v:75},
+ {g:"S-Reihe",id:"s83",n:"S83",kind:"lkr",v:75},
+ {g:"Roller",id:"sr50",n:"SR50",kind:"kkr",v:60,late:true},
+ {g:"Roller",id:"sr80",n:"SR80",kind:"lkr",v:75},
+ {g:"",id:"other",n:"Anderes Modell / weiß ich nicht",kind:"other",v:60}
+];
+const DATES=[["before","Bis 28.02.1992"],["after","Ab 01.03.1992"],["unknown","Weiß ich nicht"]];
+const PAPERS=[
+ ["ddr","DDR-Papiere oder KBA-Zweitschrift","Betriebserlaubnis aus DDR-Zeit oder Nachweis vom Kraftfahrt-Bundesamt"],
+ ["de45","Deutsche Papiere mit 45 oder 50 km/h","z. B. nach einer Einzelabnahme beim TÜV"],
+ ["foreign","Papiere aus dem Ausland","Reimport, z. B. aus Polen, Ungarn oder Tschechien"],
+ ["none","Keine Papiere","verloren oder nie gehabt"]
+];
+const SERIE=[["yes","Ja, original"],["no","Nein, umgebaut"],["unknown","Weiß ich nicht"]];
+const LIC=[
+ ["am","Klasse AM","Mopedführerschein ab 15"],
+ ["b","Klasse B (Auto)","schließt AM ein"],
+ ["b196","Klasse B mit Schlüsselzahl 196","schließt AM und Leichtkrafträder bis 125 ccm ein"],
+ ["a","Klasse A1, A2 oder A","schließt AM ein"],
+ ["mofa","Nur Mofa-Prüfbescheinigung","reicht nicht für ein Kleinkraftrad"],
+ ["none","Noch keinen",""]
+];
+const LANDS=[
+ ["sn","Sachsen","impl","Erlass vom 29.09.2026, Gutachten nötig"],
+ ["st","Sachsen-Anhalt","impl","Regelung seit August 2026"],
+ ["th","Thüringen","impl","umgesetzt, Behörden informiert"],
+ ["bb","Brandenburg","impl","Zulassungsbehörden informiert, Gutachten nötig"],
+ ["mv","Mecklenburg-Vorpommern","pending","Land begrüßt die Regel, Anweisung an die Behörden noch nicht gefunden"],
+ ["bw","Baden-Württemberg","none",""],["by","Bayern","none",""],["be","Berlin","none",""],["hb","Bremen","none",""],
+ ["hh","Hamburg","none",""],["he","Hessen","none",""],["ni","Niedersachsen","none",""],["nw","Nordrhein-Westfalen","none",""],
+ ["rp","Rheinland-Pfalz","none",""],["sl","Saarland","none",""],["sh","Schleswig-Holstein","none",""]
+];
+const LSTAT={impl:"Regelung umgesetzt",pending:"in Klärung",none:"noch keine veröffentlichte Regelung"};
+
+const st={model:"s51",date:"before",papers:"ddr",land:"",serie:"yes",lic:"am"};
+try{Object.assign(st,JSON.parse(localStorage.getItem("ostschrauber-60kmh-v1"))||{})}catch(e){}
+
+// build model select with optgroups
+(function(){const sel=$("model");let grp=null,cur="";
+ MODELS.forEach(m=>{if(m.g!==cur){cur=m.g;grp=m.g?document.createElement("optgroup"):sel;if(m.g){grp.label=m.g;sel.appendChild(grp)}}
+  const o=document.createElement("option");o.value=m.id;o.textContent=m.n;grp.appendChild(o)});
+ sel.value=MODELS.some(m=>m.id===st.model)?st.model:"s51";
+ const ls=$("land");const o0=document.createElement("option");o0.value="";o0.textContent="Bitte wählen";ls.appendChild(o0);
+ LANDS.forEach(l=>{const o=document.createElement("option");o.value=l[0];o.textContent=l[1];ls.appendChild(o)});
+ ls.value=st.land||"";
+ $("landTbl").innerHTML=LANDS.filter(l=>l[2]!=="none").map(l=>`<tr><td>${l[1]}</td><td><span class="dot ${l[2]}"></span>${LSTAT[l[2]]}${l[3]?`<br><span class="hint">${l[3]}</span>`:""}</td></tr>`).join("")+
+  `<tr><td>Alle anderen elf Länder</td><td><span class="dot none"></span>${LSTAT.none}<br><span class="hint">Der Bund empfiehlt die Gleichstellung, frag bei deiner Behörde nach.</span></td></tr>`;
+})();
+
+function chips(id,list,key){const box=$(id);box.innerHTML="";
+ list.forEach(([v,t,s])=>{const b=document.createElement("button");b.type="button";b.className="chip";b.dataset.v=v;
+  b.innerHTML=t+(s?`<small>${s}</small>`:"");b.setAttribute("aria-pressed",st[key]===v);
+  b.addEventListener("click",()=>{st[key]=v;[...box.children].forEach(c=>c.setAttribute("aria-pressed",c.dataset.v===v));run()});box.appendChild(b)});}
+chips("date",DATES,"date");chips("papers",PAPERS,"papers");chips("serie",SERIE,"serie");chips("lic",LIC,"lic");
+
+const rank={go:0,maybe:1,no:2};
+let lastText="";
+function run(){
+ st.model=$("model").value;st.land=$("land").value;
+ const m=MODELS.find(x=>x.id===st.model);
+ const why=[],steps=[];let status="go",head="",sign="60";
+ const worse=s=>{if(rank[s]>rank[status])status=s};
+ const needLand=m.kind!=="lkr"&&st.papers!=="ddr";
+ const needDate=!!(m.late||m.kind==="other");
+ if(!needDate)st.date="before";
+ [...$("date").children].forEach(c=>c.setAttribute("aria-pressed",c.dataset.v===st.date));
+ $("landBox").hidden=!needLand;$("dateBox").hidden=!needDate;
+ let n=0;document.querySelectorAll("#f fieldset").forEach(fs=>{if(fs.hidden)return;const lg=fs.querySelector("legend");lg.textContent=(++n)+". "+lg.dataset.t});
+ // model hint
+ let mh="";
+ if(m.kind==="lkr")mh=`Der ${m.n.split(" (")[0]} ist ein Leichtkraftrad und kein Moped. Für ihn gilt die 60-km/h-Regel nicht, dafür brauchst du einen anderen Führerschein.`;
+ else if(m.kind==="other")mh="Kein Problem, der Check rechnet dann allgemein für ein DDR-Moped bis 50 ccm.";
+ else if(m.v<60)mh=`Ab Werk lief der ${m.n.split(" (")[0]} etwa ${m.v} km/h. Mehr als die Werksangabe ist auch mit DDR-Papieren nicht erlaubt.`;
+ else if(m.late)mh=`Die ${m.n} wurde auch nach Februar 1992 noch gebaut. Schau genau nach, wann deine erstmals zugelassen wurde.`;
+ else mh=`Die ${m.n.split(" (")[0]} lief ab Werk 60 km/h und wurde nur vor 1992 gebaut. Den Stichtag 28.02.1992 musst du deshalb nicht prüfen.`;
+ $("modelHint").textContent=mh;
+ const land=LANDS.find(l=>l[0]===st.land);
+ $("landHint").textContent=land?`${land[1]}: ${LSTAT[land[2]]}${land[3]?" ("+land[3]+")":""}.`:"Wichtig für Reimporte und neue Papiere, weil jedes Land die Regel selbst umsetzt.";
+
+ if(m.kind==="lkr"){
+  sign=String(m.v);
+  why.push(`${m.n} ist ein Leichtkraftrad. Die 60-km/h-Regel für DDR-Mopeds gilt hier nicht, er darf so schnell fahren, wie in den Papieren steht.`);
+  if(st.lic==="b196"||st.lic==="a"){why.push("Dein Führerschein passt dafür.");head=`Leichtkraftrad: Bis ${m.v} km/h laut Papieren`}
+  else{worse("no");why.push("Mit AM, B ohne Schlüsselzahl 196 oder Mofa-Prüfbescheinigung darfst du ihn nicht fahren.");steps.push("Klasse A1 machen oder beim Autoführerschein die Erweiterung B196 eintragen lassen. Ausnahme: Ein alter Führerschein Klasse 3, der vor dem 1. April 1980 gemacht wurde, schließt Leichtkrafträder schon ein.");head="Dafür brauchst du A1 oder B196"}
+  steps.push("Leichtkrafträder brauchen ein amtliches Kennzeichen von der Zulassungsstelle, kein Versicherungskennzeichen.");
+  if(st.papers==="none"){worse("maybe");steps.push("Ohne Betriebserlaubnis keine Zulassung: Nachweis beim Kraftfahrt-Bundesamt beantragen oder Einzelabnahme beim TÜV machen lassen.")}
+  if(st.serie!=="yes"){worse(st.serie==="no"?"no":"maybe");why.push(st.serie==="no"?"Umbauten wie Tuningzylinder oder anderer Auspuff können die Betriebserlaubnis erlöschen lassen.":"Prüf, ob Zylinder, Auspuff und Übersetzung original sind.")}
+ } else {
+  const vmax=Math.min(60,m.v);sign=String(vmax);
+  // 1. date
+  if(st.date==="after"){worse("no");sign="45";
+   why.push("Das Moped kam erst nach dem 28.02.1992 in Verkehr. Dann gelten die heutigen Regeln: 45 km/h, bei Erstzulassung bis Ende 2001 auch 50 km/h.");
+   head="Hier gelten 45 km/h, nicht 60";steps.push("So fahren, wie es in deinen Papieren steht, also mit 45 oder 50 km/h. Eine 60 lässt sich für dieses Moped nicht eintragen.");}
+  else if(st.date==="unknown"){worse("maybe");if(sign==="60")sign="?";
+   why.push("Entscheidend ist, ob es bis zum 28.02.1992 erstmals zugelassen war. Das ist noch offen.");
+   steps.push("Datum der ersten Zulassung in den Papieren suchen. Ohne Papiere klärt das eine Anfrage beim Kraftfahrt-Bundesamt.");}
+  else why.push(needDate?"Erste Zulassung bis zum 28.02.1992: Der Stichtag passt.":"Dein Modell wurde nur vor dem Stichtag 28.02.1992 gebaut, der passt also.");
+  // 2. papers
+  if(st.date!=="after"){
+   if(st.papers==="ddr"){why.push(`Mit DDR-Papieren oder KBA-Zweitschrift ist ${vmax===60?"die 60":"die Werksgeschwindigkeit"} eingetragen.`)}
+   else if(st.papers==="de45"){worse("maybe");if(sign==="60")sign="?";
+    why.push("In deinen Papieren stehen 45 oder 50 km/h. Gefahren werden darf nur, was eingetragen ist.");
+    steps.push("War das Moped in der DDR zugelassen, beim Kraftfahrt-Bundesamt einen Nachweis der DDR-Betriebserlaubnis beantragen. Damit lässt sich die 60 eintragen.");
+    steps.push("Ist es ein Reimport, führt der Weg über ein Gutachten nach § 21 StVZO, siehe dein Bundesland.");}
+   else if(st.papers==="foreign"){worse("maybe");if(sign==="60")sign="?";
+    why.push("Ein Reimport kann seit August 2026 auch 60 fahren, aber nur mit Gutachten und neuer Betriebserlaubnis.");
+    steps.push("Gutachten nach § 21 StVZO bei TÜV, DEKRA, GTÜ oder KÜS machen lassen. Es bestätigt DDR-Typ, Stichtag und Verkehrssicherheit. Vorher nach dem Preis fragen.");
+    steps.push("Mit dem Gutachten die Betriebserlaubnis bei deiner Zulassungsstelle beantragen.");}
+   else if(st.papers==="none"){worse("maybe");if(sign==="60")sign="?";
+    why.push("Ohne Betriebserlaubnis darfst du gar nicht fahren, auch nicht mit 45.");
+    steps.push("Beim Kraftfahrt-Bundesamt einen Nachweis der DDR-Betriebserlaubnis beantragen (online möglich, kostet eine Gebühr, auch wenn abgelehnt wird). Wie das geht, zeigt unsere Anleitung <a href=\"../anleitungen/kba-papiere.html\">KBA-Papiere selbst beantragen</a> (erscheint bald).");
+    steps.push("Lehnt das KBA ab, ist es meist ein Reimport. Dann geht es über ein Gutachten nach § 21 StVZO.");}
+   if(st.papers!=="ddr"){
+    if(!land){steps.push("Wähl oben dein Bundesland, dann sagen wir dir, wie weit es dort ist.")}
+    else if(land[2]==="impl"){why.push(`${land[1]} hat die Reimport-Regel umgesetzt.`)}
+    else if(land[2]==="pending"){why.push(`In ${land[1]} ist die Umsetzung noch in Klärung.`);steps.push("Vor dem Gutachten bei der Zulassungsstelle fragen, ob sie die 60-km/h-Betriebserlaubnis schon ausstellt.")}
+    else{why.push(`Für ${land[1]} haben wir noch keine veröffentlichte Regelung gefunden. Der Bund empfiehlt den Ländern aber die Gleichstellung.`);steps.push("Vor dem Gutachten bei der Zulassungsstelle fragen, ob sie die 60-km/h-Betriebserlaubnis schon ausstellt. Hinweis auf die Pressemitteilung 076/2026 des Bundesverkehrsministeriums kann helfen.")}
+   }
+  }
+  // 3. serie
+  if(st.serie==="no"){worse("no");why.push("Mit Tuningzylinder, anderem Auspuff oder längerer Übersetzung kann die Betriebserlaubnis erlöschen. Dann darfst du so gar nicht mehr fahren.");
+   steps.push("Zurückbauen auf Serie, oder die Änderung vom Prüfer abnehmen und eintragen lassen.");if(!head)head="So umgebaut erst mal nicht"}
+  else if(st.serie==="unknown"){worse("maybe");steps.push("Zylinder, Auspuff und Übersetzung prüfen. Die Serien-Übersetzung zeigt dir der Übersetzungsrechner.")}
+  // 4. licence
+  if(st.lic==="mofa"||st.lic==="none"){worse("no");why.push("Für ein Kleinkraftrad brauchst du mindestens Klasse AM. Die gibt es ab 15.");steps.unshift("Führerschein Klasse AM machen.");head=head||"Erst den Führerschein machen"}
+  else why.push(st.lic==="am"?"Klasse AM reicht für dieses Moped.":"Dein Führerschein schließt Klasse AM ein, das reicht.");
+  steps.push("Gültiges Versicherungskennzeichen dranschrauben. Es wechselt jedes Jahr zum 1. März.");
+  if(!head){
+   if(status==="go")head=vmax===60?"Ja, 60 km/h sind erlaubt":`Ja, erlaubt, bis ${vmax} km/h laut Werk`;
+   else head=st.papers==="foreign"?"60 möglich, mit Gutachten":st.papers==="none"?"Erst Papiere besorgen":st.papers==="de45"?"60 möglich, aber noch nicht eingetragen":"Wahrscheinlich ja, aber prüf das noch";
+  }
+ }
+ if(status==="go"&&!steps.length)steps.push("Nichts weiter, viel Spaß beim Fahren.");
+ $("signNum").textContent=sign;
+ $("signNum").setAttribute("font-size",sign.length>2?"80":"92");
+ const pill=$("pill");pill.className="pill "+status;pill.textContent={go:"Passt",maybe:"Noch offen",no:"Nicht erlaubt"}[status];
+ $("head").textContent=head;
+ $("why").innerHTML=why.map(t=>`<li>${t}</li>`).join("");
+ $("steps").innerHTML=steps.map(t=>`<li>${t}</li>`).join("");
+ const plain=t=>t.replace(/<[^>]+>/g,"");
+ lastText=`60-km/h-Check (ostschrauber.de): ${m.n}\n${head}\n\nWarum:\n- ${why.map(plain).join("\n- ")}\n\nNächste Schritte:\n- ${steps.map(plain).join("\n- ")}\n\nNur Orientierung, keine Rechtsberatung.`;
+ try{localStorage.setItem("ostschrauber-60kmh-v1",JSON.stringify(st))}catch(e){}
+}
+$("model").addEventListener("change",run);$("land").addEventListener("change",run);
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(lastText);$("copied").textContent="Kopiert."}catch(e){$("copied").textContent="Kopieren ging nicht, bitte markieren."}});
+$("reset").addEventListener("click",()=>{Object.assign(st,{model:"s51",date:"before",papers:"ddr",land:"",serie:"yes",lic:"am"});$("model").value="s51";$("land").value="";
+ chips("date",DATES,"date");chips("papers",PAPERS,"papers");chips("serie",SERIE,"serie");chips("lic",LIC,"lic");run();$("copied").textContent=""});
+run();
+</script>
+</body>
+</html>

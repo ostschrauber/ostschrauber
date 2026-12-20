@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simson Übersetzungsrechner</title>
+<meta name="claude:search" content="Übersetzungsrechner für Simson-Mopeds: Modell wählen, Ritzel, Kettenrad und Reifen eintragen, und ein großer Tacho zeigt die neue theoretische Endgeschwindigkeit. Mit Serienwerten für alle Simson-Modelle mit Kettenantrieb von SR1 bis SR80, Hinweis zur Betriebserlaubnis und Erklärung der Formel. Werkstatt-Werkzeug im Stil eines alten Rundtachos.">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+/* VOICE: Werkstatt-Kumpel, knapp, ehrlich, kein Tuning-Geschrei
+   IDEA: der runde Simson-Tacho über der Werkbank, dazu ein Datenblatt wie aus der Reparaturanleitung
+   PICTURE: großer Rundtacho mit Nadel für die neue Vmax und Geistmarke für die alte
+   COLOUR and TYPE: Weiß, Star-Blau als Feld, Signalrot als Nadel; Barlow Condensed + Barlow
+   LAYOUT: Kopfleiste, Rechner mit Tacho neben den Eingaben, darunter Erklärung und Serienwerte */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1522);--ink:light-dark(#14202f,#e8eef6);--mute:light-dark(#566375,#9fb0c4);
+--blue:light-dark(#1f4f9c,#2a5fb5);--blueDeep:light-dark(#173c78,#16284a);--field:light-dark(#eef3fa,#162236);
+--line:light-dark(#d5deea,#26354d);--red:#e2382b;--ok:light-dark(#1d6b45,#6fd3a0);--warn:light-dark(#9a3412,#ffb38a);
+--warnBg:light-dark(#fff1e8,#2b1a12);--okBg:light-dark(#e9f6ef,#11281d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand,.big{font-family:"Barlow Condensed",Barlow,sans-serif}
+a{color:inherit}
+.top{background:var(--blueDeep);color:#fff;padding:12px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}
+.brand{font-size:26px;font-weight:700;text-decoration:none;letter-spacing:.3px}
+.brand span{color:#ff8a7f}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+.top nav a{text-decoration:none;opacity:.85;padding:8px 0}.top nav a[aria-current]{opacity:1;border-bottom:2px solid #ff8a7f}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:var(--blue);color:#fff;padding-bottom:clamp(90px,10vw,130px)}
+.hero h1{font-size:clamp(34px,5vw,50px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+.hero p{margin:0;max-width:62ch;opacity:.92}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(18px,3vw,36px);margin-top:calc(-1*clamp(70px,8vw,110px));background:var(--bg);border-radius:18px;padding:clamp(16px,3vw,32px);box-shadow:0 18px 50px rgba(10,25,50,.18);border:1px solid var(--line)}
+@media(max-width:820px){.calc{grid-template-columns:minmax(0,1fr)}.gauge{order:-1}}
+fieldset{border:0;margin:0 0 16px;padding:0}
+legend{font-family:"Barlow Condensed",sans-serif;font-size:21px;font-weight:700;margin-bottom:8px}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.row.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:360px){.row.two{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-size:14px;color:var(--mute);font-weight:500}
+input,select{width:100%;font:inherit;font-size:17px;min-height:46px;margin-top:4px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink)}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.step{display:flex;align-items:stretch;margin-top:4px}
+.step input{margin:0;border-radius:0;text-align:center;border-inline:0;min-width:3.2em;flex:1 1 auto;padding:8px 2px;font-weight:600;-moz-appearance:textfield;appearance:textfield}
+.step input::-webkit-outer-spin-button,.step input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.step button{flex:none;width:44px;font-size:22px;border:1.5px solid var(--line);background:var(--field);color:var(--ink);cursor:pointer}
+.step button:first-child{border-radius:10px 0 0 10px}.step button:last-child{border-radius:0 10px 10px 0}
+.hint{font-size:14px;color:var(--mute);margin:6px 0 0}
+.gauge{display:flex;flex-direction:column;gap:12px}
+.dial{position:relative;aspect-ratio:1/0.78;width:100%;max-width:520px;margin:0 auto}
+.dial svg{position:absolute;inset:0;width:100%;height:100%}
+#needle{transition:transform .6s cubic-bezier(.3,1.4,.5,1);transform-origin:200px 200px}
+@media(prefers-reduced-motion:reduce){#needle{transition:none}}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.read div{background:var(--field);border-radius:12px;padding:10px 6px}
+.read b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:26px;line-height:1.1;white-space:nowrap}
+.read span{font-size:13px;color:var(--mute)}
+.note{border-radius:12px;padding:12px 14px;font-size:15px}
+.note.warn{background:var(--warnBg);color:var(--warn)}.note.ok{background:var(--okBg);color:var(--ok)}
+.note strong{display:block}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--blue);background:var(--blue);color:#fff;font:600 16px Barlow,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.parts{border:1.5px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:15px}
+.parts h3{margin:0 0 4px;font-size:19px}
+.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+@media(max-width:820px){.info{grid-template-columns:minmax(0,1fr)}}
+.info h2{font-size:32px;line-height:1.05;margin:0 0 10px}
+.formula{background:var(--field);border-left:4px solid var(--red);padding:12px 14px;border-radius:0 10px 10px 0;font-weight:500}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}
+td.n,th.n{text-align:right;white-space:nowrap}
+.src{font-size:13px;color:var(--mute)}
+footer{background:var(--blueDeep);color:#cfd9e8;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">ost<span>schrauber</span></a>
+  <nav aria-label="Hauptmenü"><a href="../anleitungen/index.html">Anleitungen</a><a href="../rechner/index.html" aria-current="page">Rechner</a><a href="../lexikon/index.html">Lexikon</a><a href="../checklisten/index.html">Checklisten</a></nav>
+</header>
+
+<section class="band hero">
+  <div class="wrap">
+    <h1>Übersetzungsrechner: Was bringt ein anderes Ritzel?</h1>
+    <p>Modell wählen, neue Zähnezahl eintragen, und der Tacho zeigt dir die theoretische Endgeschwindigkeit. Mit Serienwerten für alle Simson-Modelle mit Kettenantrieb, vom SR1 bis zum SR80.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap calc">
+    <form id="f" autocomplete="off">
+      <fieldset>
+        <legend>1. Dein Moped</legend>
+        <label for="model">Modell</label>
+        <select id="model"></select>
+        <p class="hint" id="modelHint"></p>
+      </fieldset>
+      <fieldset>
+        <legend>2. Jetziger Stand</legend>
+        <div class="row two">
+          <div><label for="zf0">Ritzel vorne</label><div class="step"><button type="button" data-t="zf0" data-d="-1" aria-label="Ritzel vorne minus">−</button><input id="zf0" type="number" inputmode="numeric" min="9" max="22"><button type="button" data-t="zf0" data-d="1" aria-label="Ritzel vorne plus">+</button></div></div>
+          <div><label for="zr0">Kettenrad hinten</label><div class="step"><button type="button" data-t="zr0" data-d="-1" aria-label="Kettenrad minus">−</button><input id="zr0" type="number" inputmode="numeric" min="25" max="50"><button type="button" data-t="zr0" data-d="1" aria-label="Kettenrad plus">+</button></div></div>
+        </div>
+        <div class="row two" style="margin-top:10px">
+          <div><label for="v0">Vmax jetzt (km/h)</label><input id="v0" type="number" inputmode="decimal" min="10" max="150"></div>
+        </div>
+        <p class="hint">Weißt du deine echte Vmax nicht? Dann lass den Serienwert stehen.</p>
+      </fieldset>
+      <fieldset>
+        <legend>3. Neue Übersetzung</legend>
+        <div class="row two">
+          <div><label for="zf1">Ritzel vorne</label><div class="step"><button type="button" data-t="zf1" data-d="-1" aria-label="Neues Ritzel minus">−</button><input id="zf1" type="number" inputmode="numeric" min="9" max="22"><button type="button" data-t="zf1" data-d="1" aria-label="Neues Ritzel plus">+</button></div></div>
+          <div><label for="zr1">Kettenrad hinten</label><div class="step"><button type="button" data-t="zr1" data-d="-1" aria-label="Neues Kettenrad minus">−</button><input id="zr1" type="number" inputmode="numeric" min="25" max="50"><button type="button" data-t="zr1" data-d="1" aria-label="Neues Kettenrad plus">+</button></div></div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>4. Reifen (optional)</legend>
+        <div class="row two">
+          <div><label for="t0">Reifen jetzt</label><select id="t0"></select></div>
+          <div><label for="t1">Reifen neu</label><select id="t1"></select></div>
+        </div>
+      </fieldset>
+      <div class="actions">
+        <button type="button" class="btn ghost" id="reset">Auf Serie zurücksetzen</button>
+      </div>
+    </form>
+
+    <div class="gauge" aria-live="polite">
+      <div class="dial">
+        <svg viewBox="0 0 400 312" role="img" aria-labelledby="dialT">
+          <title id="dialT">Tacho mit neuer theoretischer Endgeschwindigkeit</title>
+          <defs>
+            <radialGradient id="face" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#22324a"/><stop offset="1" stop-color="#0b1320"/></radialGradient>
+          </defs>
+          <circle cx="200" cy="200" r="188" fill="#c9d3e0"/>
+          <circle cx="200" cy="200" r="180" fill="url(#face)"/>
+          <path d="M 40 200 A 160 160 0 0 1 360 200" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="2"/>
+          <g id="ticks"></g>
+          <path id="zone" fill="none" stroke="#e2382b" stroke-width="7" opacity=".85"/>
+          <g id="ghost"><line x1="200" y1="200" x2="200" y2="62" stroke="#9fb0c4" stroke-width="3" stroke-dasharray="6 6"/></g>
+          <g id="needle"><path d="M196 206 L200 52 L204 206 Z" fill="#e2382b"/></g>
+          <circle cx="200" cy="200" r="15" fill="#e8eef6"/><circle cx="200" cy="200" r="6" fill="#0b1320"/>
+          <text x="200" y="262" text-anchor="middle" fill="#ffffff" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="54" id="vOut">60</text>
+          <text x="200" y="290" text-anchor="middle" fill="#9fb0c4" font-family="Barlow, sans-serif" font-size="15">km/h theoretisch</text>
+        </svg>
+      </div>
+      <div class="read">
+        <div><b id="dV">±0</b><span>km/h Unterschied</span></div>
+        <div><b id="iNew">2,43</b><span>Übersetzung neu</span></div>
+        <div><b id="pull">±0 %</b><span>Durchzug</span></div>
+      </div>
+      <div class="note" id="legal"></div>
+      <div class="parts">
+        <h3>Teile für diesen Umbau</h3>
+        <span id="partsTxt"></span>
+      </div>
+      <div class="actions"><button type="button" class="btn" id="copy">Ergebnis kopieren</button><span class="hint" id="copied" role="status"></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap info">
+    <div>
+      <h2>So rechnet der Rechner</h2>
+      <p>Die Übersetzung hinten ist Kettenrad geteilt durch Ritzel. Bei gleicher Motordrehzahl ändert sich die Geschwindigkeit genau im Verhältnis der Übersetzungen und des Reifenumfangs:</p>
+      <p class="formula">neue Vmax = alte Vmax × (Ritzel neu ÷ Ritzel alt) × (Kettenrad alt ÷ Kettenrad neu) × (Umfang neu ÷ Umfang alt)</p>
+      <p><strong>Wichtig:</strong> Das ist ein theoretischer Wert. Ein Serienmotor, der schon am Limit dreht, wird mit längerer Übersetzung nicht automatisch schneller. Er zieht die Übersetzung dann schlicht nicht durch, und am Berg wird es zäh. Ein Zahn am Ritzel wirkt etwa so stark wie zwei bis drei Zähne am Kettenrad.</p>
+      <p><strong>Länger</strong> übersetzt heißt: größeres Ritzel oder kleineres Kettenrad, mehr Spitze, weniger Antritt. <strong>Kürzer</strong> heißt das Gegenteil, gut für Berge, Sozius oder Anhänger.</p>
+    </div>
+    <div>
+      <h2>Serienwerte ab Werk</h2>
+      <table>
+        <thead><tr><th>Modell</th><th class="n">Ritzel/Kettenrad</th><th class="n">Reifen</th><th class="n">Vmax</th></tr></thead>
+        <tbody id="stockT"></tbody>
+      </table>
+      <p class="src">Zähnezahlen nach den Bedienungsanleitungen, zusammengetragen im <a href="http://www.ddrmoped.de/forum/index.php?showtopic=3713">DDRMoped-Forum</a> (S70 ebenda); Schwalbe-Werte bestätigt bei <a href="https://www.schwalbepilot.de/faqa3.html">Schwalbepilot</a>. Höchstgeschwindigkeiten und Reifen nach den Modellseiten von Area S51 (<a href="https://area-s51.de/pages/simson-sr2">SR1, SR2, KR50</a>, <a href="https://area-s51.de/pages/simson-vogelserie">Vogelserie</a>, <a href="https://area-s51.de/pages/simson-s53">S53/S83</a>, <a href="https://area-s51.de/pages/simson-sr50">SR50/SR80</a>). * Zähnezahlen oder Reifen noch nicht sicher belegt, bitte nachzählen. Reifenumfänge sind Näherungen ohne Einfederung. Wurde an deinem Moped schon mal etwas getauscht, zähl lieber nach. Die AWO hat Kardanantrieb und ist deshalb nicht dabei.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap"><span>ostschrauber.de · Werkzeuge und Anleitungen für Simson-Schrauber</span><span><a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></span></div>
+</footer>
+
+<script>
+{
+// g = Gruppe, u = Serienwerte noch nicht sicher belegt
+const MODELS=[
+ {id:"sr1",g:"Frühe Mopeds",name:"SR1",zf:14,zr:34,v:45,t:"26 × 2,00"},
+ {id:"sr2",g:"Frühe Mopeds",name:"SR2 / SR2E",zf:15,zr:34,v:45,t:"23 × 2,25"},
+ {id:"kr50",g:"Frühe Mopeds",name:"KR50 (Kleinroller)",s:"KR50 Kleinroller",zf:17,zr:34,v:50,t:"2.50-16"},
+ {id:"sr41",g:"Vogelserie",name:"Spatz (SR4-1)",zf:17,zr:34,v:50,t:"2.75-16"},
+ {id:"sr42",g:"Vogelserie",name:"Star (SR4-2)",zf:14,zr:34,v:60,t:"2.75-16"},
+ {id:"sr43",g:"Vogelserie",name:"Sperber (SR4-3)",zf:14,zr:34,v:75,t:"2.75-16"},
+ {id:"sr44",g:"Vogelserie",name:"Habicht (SR4-4)",zf:13,zr:34,v:60,t:"2.75-16"},
+ {id:"kr511",g:"Vogelserie",name:"Schwalbe KR51 / KR51/1",zf:14,zr:34,v:60,t:"2.75-16"},
+ {id:"kr512",g:"Vogelserie",name:"Schwalbe KR51/2",zf:15,zr:34,v:60,t:"2.75-16"},
+ {id:"s50",g:"S-Reihe",name:"S50",zf:14,zr:34,v:60,t:"2.75-16"},
+ {id:"s51",g:"S-Reihe",name:"S51",zf:15,zr:34,v:60,t:"2.75-16"},
+ {id:"s53",g:"S-Reihe",name:"S53 (bis 1991: 60 km/h)",zf:15,zr:34,v:60,t:"2.75-16",u:1},
+ {id:"s70",g:"S-Reihe",name:"S70",zf:16,zr:34,v:75,t:"2.75-16"},
+ {id:"s83",g:"S-Reihe",name:"S83",zf:16,zr:34,v:75,t:"2.75-16",u:1},
+ {id:"sr50",g:"Roller",name:"SR50 (DDR, 60 km/h)",zf:16,zr:31,v:60,t:"3.00-12"},
+ {id:"sr80",g:"Roller",name:"SR80",zf:16,zr:31,v:75,t:"3.00-12",u:1},
+ {id:"sl1",g:"Mofa",name:"SL1",zf:11,zr:48,v:30,t:"2.75-16",u:1},
+ {id:"own",g:"Sonstiges",name:"Anderes Modell / eigene Werte",zf:15,zr:34,v:60,t:"2.75-16"}];
+// Abrollumfang in mm (Näherung ohne Einfederung)
+const tc=(w,r)=>Math.round(Math.PI*(r*25.4+2*w*25.4*0.95));
+const TYRES=[["2.25-16",tc(2.25,16)],["2.50-16",tc(2.5,16)],["2.75-16",tc(2.75,16)],["3.00-16",tc(3,16)],["2.75-17",tc(2.75,17)],["3.00-12",tc(3,12)],["3.50-10",tc(3.5,10)],["23 × 2,25",1840],["26 × 2,00",2070]];
+const circ=n=>(TYRES.find(x=>x[0]===n)||TYRES[2])[1];
+const $=id=>document.getElementById(id);
+const fmt=(x,d=1)=>x.toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d});
+const sgn=(x,d=1)=>(x>0.05?"+":x<-0.05?"−":"±")+fmt(Math.abs(x),d);
+$("model").innerHTML=[...new Set(MODELS.map(m=>m.g))].map(g=>`<optgroup label="${g}">`+MODELS.filter(m=>m.g===g).map(m=>`<option value="${m.id}">${m.s||m.name}</option>`).join("")+"</optgroup>").join("");
+const topt=TYRES.map(t=>`<option value="${t[0]}">${t[0]} (ca. ${fmt(t[1]/1000,2)} m)</option>`).join("");
+$("t0").innerHTML=topt;$("t1").innerHTML=topt;
+$("stockT").innerHTML=MODELS.filter(m=>m.id!=="own").map(m=>`<tr><td>${m.name}${m.u?" *":""}</td><td class="n">${m.zf}/${m.zr}</td><td class="n">${m.t}</td><td class="n">${m.v} km/h</td></tr>`).join("");
+// Tacho-Skala 0..100 km/h über 240°
+const A0=-120,A1=120,VMAX=100,ang=v=>A0+(A1-A0)*Math.min(Math.max(v,0),VMAX)/VMAX;
+const pt=(a,r)=>{const rad=(a-90)*Math.PI/180;return[200+r*Math.cos(rad),200+r*Math.sin(rad)]};
+let tk="";for(let v=0;v<=VMAX;v+=5){const a=ang(v),big=v%10===0,[x1,y1]=pt(a,big?150:158),[x2,y2]=pt(a,168);tk+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#e8eef6" stroke-width="${big?3:1.5}"/>`;if(big){const[tx,ty]=pt(a,128);tk+=`<text x="${tx}" y="${ty+6}" text-anchor="middle" fill="#e8eef6" font-family="Barlow Condensed, sans-serif" font-size="19" font-weight="600">${v}</text>`}}
+$("ticks").innerHTML=tk;
+{const[a,b]=pt(ang(60),172),[c,d]=pt(ang(100),172);$("zone").setAttribute("d",`M ${a} ${b} A 172 172 0 0 1 ${c} ${d}`)}
+const F=["model","zf0","zr0","v0","zf1","zr1","t0","t1"],KEY="ostschrauber-uebersetzung-v1";
+const cur=()=>MODELS.find(m=>m.id===$("model").value)||MODELS[0];
+function setStock(m){$("zf0").value=m.zf;$("zr0").value=m.zr;$("v0").value=m.v;$("zf1").value=m.zf;$("zr1").value=m.zr;$("t0").value=m.t;$("t1").value=m.t}
+const num=id=>parseFloat(String($(id).value).replace(",","."));
+let lastText="";
+function calc(){
+ const m=cur(),zf0=num("zf0"),zr0=num("zr0"),v0=num("v0"),zf1=num("zf1"),zr1=num("zr1");
+ $("modelHint").textContent=m.id==="own"?"Trag deine Werte unten selbst ein.":`Serie: Ritzel ${m.zf}, Kettenrad ${m.zr}, Reifen ${m.t}, ${m.v} km/h laut Werk.`+(m.u?" Achtung: Für dieses Modell sind die Zähnezahlen noch nicht sicher belegt. Bitte am Moped nachzählen.":"");
+ if(![zf0,zr0,v0,zf1,zr1].every(x=>isFinite(x)&&x>0)){$("vOut").textContent="–";return}
+ const u0=circ($("t0").value),u1=circ($("t1").value);
+ const v1=v0*(zf1/zf0)*(zr0/zr1)*(u1/u0),i1=zr1/zf1,i0=zr0/zf0,pull=(i1*u0/(i0*u1)-1)*100;
+ $("vOut").textContent=fmt(v1,1);
+ $("needle").style.transform=`rotate(${ang(v1)}deg)`;
+ $("ghost").setAttribute("transform",`rotate(${ang(v0)} 200 200)`);
+ $("dV").textContent=sgn(v1-v0);$("iNew").textContent=fmt(i1,2);$("pull").textContent=sgn(pull,0)+" %";
+ // Weg pro Motorumdrehung relativ zur Serie: >1 = länger übersetzt
+ const rel=m.id==="own"?null:(u1/i1)/(circ(m.t)/(m.zr/m.zf));
+ const L=$("legal");
+ if(rel&&rel>1.005){
+  L.className="note warn";L.innerHTML="<strong>Länger als Serie</strong>Eine längere Übersetzung als ab Werk gilt als Tuning: Die Betriebserlaubnis kann erlöschen, und mehr als die eingetragene Geschwindigkeit ist auf der Straße nicht erlaubt. Vorher prüfen."}
+ else if(rel&&rel<0.995){L.className="note ok";L.innerHTML="<strong>Kürzer als Serie</strong>Mehr Antritt, weniger Spitze. Ein Zahn weniger vorne ist ein üblicher Umbau für bergige Gegenden."}
+ else if(rel){L.className="note ok";L.innerHTML="<strong>Serienübersetzung</strong>Das entspricht dem Werkszustand."}
+ else{L.className="note warn";L.innerHTML="<strong>Eigene Werte</strong>Ob dein Umbau zulässig ist, hängt vom Modell und dessen Serienwerten ab. Vorher prüfen."}
+ const p=[];if(zf1!==zf0)p.push(`Ritzel ${zf1} Zähne`);if(zr1!==zr0)p.push(`Kettenrad ${zr1} Zähne`);if(p.length)p.push("am besten mit neuer Kette");
+ $("partsTxt").textContent=p.length?p.join(", ")+". Passende Shop-Links folgen hier in Kürze.":"Noch nichts geändert. Hier erscheinen die passenden Teile, sobald du eine neue Übersetzung einträgst.";
+ lastText=`${m.name}: ${zf0}/${zr0} → ${zf1}/${zr1}, Reifen ${$("t0").value} → ${$("t1").value}. Vmax ${fmt(v0,0)} → ca. ${fmt(v1,1)} km/h (${sgn(v1-v0)} km/h). Berechnet mit ostschrauber.de`;
+ try{localStorage.setItem(KEY,JSON.stringify(Object.fromEntries(F.map(k=>[k,$(k).value]))))}catch(e){}
+}
+let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(saved&&saved.model){F.forEach(k=>{if(saved[k]!=null)$(k).value=saved[k]})}else{$("model").value="sr42";setStock(MODELS[0])}
+$("model").addEventListener("change",()=>{setStock(cur());calc()});
+$("f").addEventListener("input",e=>{if(e.target.id!=="model")calc()});
+$("f").addEventListener("submit",e=>e.preventDefault());
+document.querySelectorAll(".step button").forEach(b=>b.addEventListener("click",()=>{const i=$(b.dataset.t),v=(parseInt(i.value,10)||0)+parseInt(b.dataset.d,10);if(v>=+i.min&&v<=+i.max){i.value=v;calc()}}));
+$("reset").addEventListener("click",()=>{setStock(cur());calc()});
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(lastText);$("copied").textContent="Kopiert."}catch(e){$("copied").textContent=lastText}});
+calc();
+}
+</script>
+</body>
+</html>
