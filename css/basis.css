@@ -114,7 +114,10 @@ a.card:hover{color:var(--ink);transform:translate(-3px,-3px);box-shadow:11px 11p
 .home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(16px,3vw,40px);align-items:center;min-height:min(52vh,480px)}
 @media(max-width:860px){.home{grid-template-columns:minmax(0,1fr)}}
 .home .actions{margin-top:24px}
-.moped{width:100%;height:auto;display:block;filter:drop-shadow(10px 12px 0 rgba(0,0,0,.18))}
+.foto{margin:0;transform:rotate(1.2deg)}
+.foto img{display:block;width:100%;height:auto;border:5px solid #151515;box-shadow:12px 12px 0 #151515;background:#151515}
+.foto figcaption{margin-top:18px;font-size:12px;line-height:1.4;color:#fff;opacity:.9;transform:rotate(-1.2deg)}
+.foto a{color:#fff}
 
 /* Rechtstexte */
 .legal h1{font-size:clamp(36px,5vw,52px);margin:0 0 8px}
