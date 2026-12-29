@@ -119,6 +119,9 @@ a.card:hover{color:var(--ink);transform:translate(-3px,-3px);box-shadow:11px 11p
 @media(max-width:860px){.home{grid-template-columns:minmax(0,1fr)}}
 .home .actions{margin-top:24px}
 .foto{margin:0}
+.foto:has(.vorne){display:flex;justify-content:center}
+.foto img.vorne{width:auto;max-width:100%;height:min(540px,70vh)}
+@media(max-width:860px){.foto img.vorne{height:300px}}
 .foto img{display:block;width:100%;height:auto;filter:drop-shadow(0 16px 12px rgba(40,10,15,.28))}
 .foto figcaption{margin-top:10px;font-size:12px;line-height:1.4;color:#fff;opacity:.9;text-align:right}
 .foto a{color:#fff}
