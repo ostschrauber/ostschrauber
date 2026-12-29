@@ -1,14 +1,14 @@
 /* ostschrauber.de – gemeinsame Gestaltung für alle Seiten.
-   Idee: Werkstatt-Aufkleber und Rennnummer. Signalrot als Fläche, Schwarz als Stütze, Weiß.
+   Farben von Fabians Simson Star: Weinrot und Elfenbein, dazu Schwarz.
    Schrift: Barlow Condensed 800 kursiv für Titel, Barlow für Text.
    In den Rechnern wird diese Datei nach deren eigenen Styles geladen und ersetzt die alten Grundregeln. */
 :root{color-scheme:light dark;
---red:light-dark(#d4261c,#e8483a);--redDeep:light-dark(#a3170f,#b8291e);
+--red:light-dark(#7d1a2b,#c94a5e);--redDeep:light-dark(#5a1220,#b84a5d);--wine:#6a1624;--ivory:light-dark(#efe9df,#1f1719);--heroInk:light-dark(#151515,#f3ece2);
 --ink:light-dark(#151515,#f1f1f1);--bg:light-dark(#ffffff,#141414);
---paper:light-dark(#f3f1ee,#1e1e1e);--mute:light-dark(#575757,#ababab);
+--paper:light-dark(#f5f1ea,#1e1a1b);--mute:light-dark(#575757,#ababab);
 --edge:light-dark(#151515,#4a4a4a);--soft:light-dark(#d9d6d1,#333333);--shadow:light-dark(#151515,#000000);
 --ok:light-dark(#1b6a3f,#7ad8a6);--okBg:light-dark(#e6f4ec,#13281c);
---warn:light-dark(#a3170f,#ff9a8c);--warnBg:light-dark(#fde9e6,#2c1513);
+--warn:light-dark(#9a1b1b,#ff9a8c);--warnBg:light-dark(#fbe9e7,#2c1513);
 --amber:light-dark(#7a5200,#ffd27a);--amberBg:light-dark(#fff4d8,#2a2310);
 /* alte Namen aus den Rechnern, zeigen jetzt auf die neuen Farben */
 --blue:var(--red);--blueDeep:#151515;--field:var(--paper);--line:var(--soft)}
@@ -27,23 +27,27 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .narrow{max-width:780px}
 
 /* Kopfleiste */
-.top{background:#151515;color:#fff;padding:0 max(5vw,16px);display:flex;flex-wrap:wrap;gap:0 28px;align-items:center;border-bottom:5px solid var(--red)}
+.top{background:var(--wine);color:#fff;padding:0 max(5vw,16px);display:flex;flex-wrap:wrap;gap:0 28px;align-items:center;border-bottom:5px solid #151515}
 .brand{font-size:30px;font-weight:800;font-style:italic;text-decoration:none;padding:10px 0;letter-spacing:-.3px;color:#fff}
-.brand span{color:#ff4b3e}
+.brand span{color:#f3d9b8}
 .brand:hover{color:#fff}
 .top nav{display:flex;flex-wrap:wrap;gap:0 4px;margin-left:auto}
 .top nav a{text-decoration:none;color:#fff;font-weight:600;padding:16px 12px;border-bottom:4px solid transparent;margin-bottom:-5px}
-.top nav a:hover{color:#fff;background:#2a2a2a}
-.top nav a[aria-current]{border-bottom-color:#fff;background:var(--red)}
+.top nav a:hover{color:#fff;background:rgba(0,0,0,.25)}
+.top nav a[aria-current]{border-bottom-color:#f3d9b8;background:rgba(0,0,0,.3)}
 @media(max-width:640px){.top nav{margin-left:-9px;width:100%;flex-wrap:nowrap;gap:0}.top nav a{padding:9px 9px 11px;font-size:15px}}
 
 /* rote Kopffläche mit Rennstreifen */
-.hero{position:relative;background:#d4261c;color:#fff;overflow:hidden;isolation:isolate}
-.hero::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;right:0;width:52%;clip-path:polygon(22% 0,100% 0,100% 100%,0 100%);background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(0,0,0,.10) 46px 70px);pointer-events:none}
-.hero h1{font-size:clamp(36px,5.6vw,56px);margin:0 0 12px;max-width:18ch;text-wrap:balance;color:#fff}
-.hero p{margin:0;max-width:60ch;font-size:18px;color:#fff}
-.hero a{color:#fff}
-.kicker{display:inline-block;background:#151515;color:#fff;font-weight:600;font-size:15px;padding:3px 10px;margin:0 0 14px;transform:skewX(-10deg)}
+.hero{position:relative;background:var(--ivory);color:var(--heroInk);overflow:hidden;isolation:isolate}
+.hero::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;right:0;width:52%;clip-path:polygon(22% 0,100% 0,100% 100%,0 100%);background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(125,26,43,.09) 46px 70px);pointer-events:none}
+.hero h1{font-size:clamp(36px,5.6vw,56px);margin:0 0 12px;max-width:18ch;text-wrap:balance;color:var(--heroInk)}
+.hero h1 em{font-style:inherit;color:var(--red)}
+.hero p{margin:0;max-width:60ch;font-size:18px;color:var(--heroInk)}
+.hero a{color:inherit}
+.hero .kicker{color:#fff}
+.hero .btn{color:#fff}
+.hero .btn.ghost{color:var(--ink)}
+.kicker{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:15px;padding:3px 10px;margin:0 0 14px;transform:skewX(-10deg)}
 .kicker>*{display:inline-block;transform:skewX(10deg)}
 /* Rechner: Karte ragt in die rote Fläche */
 .hero:has(+ .band .calc){padding-bottom:clamp(96px,11vw,140px)}
@@ -115,7 +119,7 @@ a.card:hover{color:var(--ink);transform:translate(-3px,-3px);box-shadow:11px 11p
 @media(max-width:860px){.home{grid-template-columns:minmax(0,1fr)}}
 .home .actions{margin-top:24px}
 .foto{margin:0}
-.foto img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 14px rgba(0,0,0,.35))}
+.foto img{display:block;width:100%;height:auto;filter:drop-shadow(0 16px 12px rgba(40,10,15,.28))}
 .foto figcaption{margin-top:10px;font-size:12px;line-height:1.4;color:#fff;opacity:.9;text-align:right}
 .foto a{color:#fff}
 
@@ -125,7 +129,7 @@ a.card:hover{color:var(--ink);transform:translate(-3px,-3px);box-shadow:11px 11p
 .legal p,.legal li{max-width:70ch}
 .fill{background:#fff3b0;color:#3a3000;padding:0 4px;border-radius:3px;font-weight:600}
 
-footer{background:#151515;color:#d9d9d9;font-size:14px;border-top:5px solid var(--red)}
+footer{background:#151515;color:#d9d9d9;font-size:14px;border-top:5px solid var(--wine)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 footer a{color:#fff}
-footer a:hover{color:#ff4b3e}
+footer a:hover{color:#f3d9b8}
