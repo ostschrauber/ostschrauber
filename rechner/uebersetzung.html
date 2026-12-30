@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simson Übersetzungsrechner</title>
-<meta name="claude:search" content="Übersetzungsrechner für Simson-Mopeds: Modell wählen, Ritzel, Kettenrad und Reifen eintragen, und ein großer Tacho zeigt die neue theoretische Endgeschwindigkeit. Mit Serienwerten für alle Simson-Modelle mit Kettenantrieb von SR1 bis SR80, Hinweis zur Betriebserlaubnis und Erklärung der Formel. Werkstatt-Werkzeug im Stil eines alten Rundtachos.">
+<meta name="claude:search" content="Übersetzungsrechner für Simson-Mopeds: Modell wählen, Ritzel, Kettenrad und Reifen eintragen, und ein großer Tacho zeigt die neue theoretische Endgeschwindigkeit. Mit Serienwerten für alle Simson-Modelle mit Kettenantrieb von SR1 bis SR80, Hinweis zur Betriebserlaubnis und Erklärung der Formel. Werkstatt-Werkzeug im Stil eines alten Rundtachos. Ein Modell lässt sich per Link vorwählen (?modell=…), etwa aus dem Modell-Lexikon.">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>
 /* VOICE: Werkstatt-Kumpel, knapp, ehrlich, kein Tuning-Geschrei
@@ -256,7 +256,8 @@ function calc(){
  try{localStorage.setItem(KEY,JSON.stringify(Object.fromEntries(F.map(k=>[k,$(k).value]))))}catch(e){}
 }
 let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(saved&&saved.model){F.forEach(k=>{if(saved[k]!=null)$(k).value=saved[k]})}else{$("model").value="sr42";setStock(MODELS[0])}
+const qm=MODELS.find(m=>m.id===new URLSearchParams(location.search).get("modell"));
+if(qm){$("model").value=qm.id;setStock(qm)}else if(saved&&saved.model){F.forEach(k=>{if(saved[k]!=null)$(k).value=saved[k]})}else{$("model").value="sr42";setStock(cur())}
 $("model").addEventListener("change",()=>{setStock(cur());calc()});
 $("f").addEventListener("input",e=>{if(e.target.id!=="model")calc()});
 $("f").addEventListener("submit",e=>e.preventDefault());
