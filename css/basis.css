@@ -193,3 +193,6 @@ ul.src{padding-left:20px}
 .zeichnung .b{fill:var(--bg);stroke:var(--ink);stroke-width:2.5}
 .zeichnung .bl{fill:var(--ink);font:800 15px Barlow,sans-serif}
 ol.legende{list-style:upper-alpha}
+.needbox{border:3px solid var(--ink);border-radius:6px;padding:16px 20px;margin:20px 0;background:var(--card,transparent)}
+.needbox h3{margin:0 0 8px}.needbox ul{margin:0 0 8px;padding-left:20px}.needbox li{margin-bottom:6px}.needbox .hint{margin:0;font-size:14px;color:var(--mute)}
+.guide .needbox h3{margin-top:0}
