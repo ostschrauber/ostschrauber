@@ -202,3 +202,26 @@ ol.legende{list-style:upper-alpha}
 .galerie figure{margin:0}.galerie img{display:block;width:100%;height:230px;object-fit:cover;border:3px solid var(--ink);border-radius:6px}
 .galerie figcaption{font-size:14px;color:var(--mute);margin-top:6px}
 .galerie .zoom{display:block;cursor:zoom-in}.galerie .zoom:focus-visible img{outline:3px solid var(--red);outline-offset:2px}
+/* Spickzettel und Wartungsplan */
+.disc{font-size:13px;color:var(--mute);border-left:3px solid var(--red);padding:2px 0 2px 10px;margin:16px 0 0}
+.sz select,.wp select{max-width:420px}
+.szh{font-size:clamp(28px,3.6vw,40px);margin:22px 0 2px}
+.szf{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin:14px 0 18px}
+.szf strong{font-size:19px;line-height:1.25;display:block;margin-top:2px}
+ol.steps{padding-left:22px}ol.steps li{margin-bottom:10px}
+.wpin{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;max-width:640px}
+@media(max-width:560px){.wpin{grid-template-columns:minmax(0,1fr)}}
+.wpg{margin:18px 0;border:2px solid var(--edge);border-radius:4px;overflow:hidden}
+.wpg h3{margin:0;padding:10px 14px;font-size:20px;background:var(--paper)}
+.wpg h3 small{font:700 14px Barlow,sans-serif;color:var(--mute);margin-left:6px}
+.wpg.over h3,.wpg.now h3{background:var(--red);color:#fff}.wpg.over h3 small,.wpg.now h3 small{color:#fff}
+.wpg ul{list-style:none;margin:0;padding:0}
+.wpg li{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-top:1px solid var(--soft);margin:0}
+.wpg li b{white-space:nowrap}.wpg li small{color:var(--mute)}
+.wp details{margin:14px 0;border:2px dashed var(--soft);border-radius:4px;padding:10px 14px}
+.wp summary{cursor:pointer;font-weight:700;min-height:28px}
+.wplast{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px 16px;margin-top:10px}
+.wplast label{font-weight:600}
+@media print{header.top,footer,.noprint,.hero p,.kicker{display:none!important}.hero{padding:0!important;background:none!important}.hero::after{display:none}.calc{margin:0!important;box-shadow:none!important;border:0!important}body{font-size:12pt}}
+.wpg li{flex-wrap:wrap}.wpg li span{flex:1 1 200px;min-width:0}
+.sz~section td:nth-child(3),.sz~section td:nth-child(5){white-space:nowrap}

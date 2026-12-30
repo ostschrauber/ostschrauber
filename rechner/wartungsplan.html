@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simson Wartungsplan: Was ist bei meinem Kilometerstand fällig? · ostschrauber</title>
+<meta name="description" content="Modell und Kilometerstand eingeben, der Wartungsplan zeigt, was an deiner Simson fällig ist: Getriebeöl, Zündung, Vergaser, Kette, Luftfilter. Nach den Werksanleitungen.">
+<meta name="claude:search" content="Werkzeug auf ostschrauber.de: Wartungsplan-Generator für Simson. Modell wählen (wie im Spickzettel, auch per ?modell=) und Kilometerstand eingeben. Zeigt Wartungsarbeiten sortiert nach überfällig, jetzt fällig (innerhalb 300 km), bald (innerhalb 1000 km) und später, jeweils mit Kilometer der nächsten Fälligkeit. Pro Arbeit optional „zuletzt gemacht bei km“, wird im Browser gespeichert. Zwei Pläne: Vogelserie und Schwalbe KR51/KR51/1 nach Pflegeschema der Betriebsanleitung (1000, 2000, 5000, 8000 km), S-Reihe, KR51/2 und SR50 nach Reparaturanleitung S51/1 (3000, 8000, 15000, dann alle 5000 km). Getriebeölmenge aus dem Spickzettel, Kasten „Einmal im Jahr“, Drucken-Knopf, Quellen.">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../css/basis.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">ost<span>schrauber</span></a>
+  <nav aria-label="Hauptmenü"><a href="../anleitungen/index.html">Anleitungen</a><a href="../rechner/index.html" aria-current="page">Rechner</a><a href="../lexikon/index.html">Lexikon</a><a href="../checklisten/index.html">Checklisten</a></nav>
+</header>
+
+<section class="band hero">
+  <div class="wrap">
+    <p class="kicker"><span>Werkzeug</span></p>
+    <h1>Wartungsplan</h1>
+    <p>Modell und Kilometerstand eingeben, dann siehst du, was an deiner Simson fällig ist. Nach den Plänen aus den Werksanleitungen.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap calc wp">
+    <div class="wpin">
+      <div><label for="model">Dein Modell</label><select id="model"><optgroup label="Vogelserie"><option value="sr41a">Spatz SR4-1 bis 1967</option><option value="sr41">Spatz SR4-1 ab 1967</option><option value="sr42">Star SR4-2 bis 1968</option><option value="sr421">Star SR4-2/1 ab 1968</option><option value="sr43">Sperber SR4-3</option><option value="sr44">Habicht SR4-4</option></optgroup><optgroup label="Schwalbe"><option value="kr51">Schwalbe KR51</option><option value="kr511">Schwalbe KR51/1</option><option value="kr511s">Schwalbe KR51/1 S (Halbautomatik)</option><option value="kr512">Schwalbe KR51/2</option></optgroup><optgroup label="S-Reihe"><option value="s50">S50</option><option value="s51">S51</option><option value="s70">S70</option></optgroup><optgroup label="Roller"><option value="sr50">SR50</option></optgroup></select></div>
+      <div><label for="km">Kilometerstand jetzt</label><input id="km" type="number" inputmode="numeric" min="0" step="10" value="12000"></div>
+    </div>
+    <p class="hint" id="planInfo"></p>
+    <div id="out" aria-live="polite"></div>
+    <details class="noprint" id="lastBox"><summary>Weißt du, wann du etwas zuletzt gemacht hast? Trag es hier ein</summary>
+      <p class="hint">Dann rechnet der Plan ab da weiter statt nach dem Schema ab Kilometer 0. Die Angaben bleiben nur in deinem Browser gespeichert.</p>
+      <div id="last" class="wplast"></div>
+    </details>
+    <div class="actions noprint"><button type="button" class="btn" id="print">Drucken</button><a class="btn ghost" id="toSz" href="spickzettel.html">Einstellwerte für dieses Modell</a></div>
+    <p class="disc">Orientierung nach den Werksanleitungen. Bei einem Moped, dessen Vorgeschichte du nicht kennst, machst du am besten einmal alles und trägst dann den heutigen Kilometerstand ein.</p>
+  </div>
+</section>
+
+<section class="band noprint">
+  <div class="wrap narrow">
+    <h2>Einmal im Jahr, am besten vor dem Winter</h2>
+    <ul class="weak">
+      <li><strong>Generalreinigung.</strong> Dabei Bowdenzüge und Tachowelle aushängen und ein paar Tropfen Öl zwischen Hülle und Seele geben.</li>
+      <li><strong>Batterie.</strong> Bei längerem Stehen ausbauen und frostfrei lagern, zwischendurch nachladen.</li>
+      <li><strong>Tank und Vergaser.</strong> Vor langer Standzeit den Vergaser leer laufen lassen, damit nichts verharzt.</li>
+    </ul>
+
+    <h2>Woher die Intervalle kommen</h2>
+    <p>Für Spatz, Star, Sperber, Habicht, KR51 und KR51/1 gilt das Pflegeschema der alten Betriebsanleitung mit Arbeiten alle 1.000, 2.000, 5.000 und 8.000 bis 10.000 km. Für S50, S51, S70, SR50 und KR51/2 gilt der Plan der Reparaturanleitung S51/1: Durchsicht bei 3.000, 8.000 und 15.000 km, danach alle 5.000 km.</p>
+    <ul class="src">
+      <li><a href="https://www.mz-und-simson.de/simson/betriebsanleitungen/Betriebsanleitung_KR51_1_Schwalbe.pdf">Betriebsanleitung Schwalbe KR51/1</a>, Pflegeschema</li>
+      <li><a href="https://area-s51.de/pages/simson-s51-technische-daten">Wartung nach Kilometern bei area-s51.de</a> nach Reparaturanleitung S51/1, S. 33 bis 35</li>
+      <li><a href="http://www.mopedfreunde-oldenburg.de/html/simson_motoren.html">Motorentabelle der Mopedfreunde Oldenburg</a> für die Getriebeölmengen</li>
+    </ul>
+    <p class="hint">Fehler gefunden? Schreib an <a href="mailto:kontakt.ostschrauber@gmail.com">kontakt.ostschrauber@gmail.com</a>.</p>
+  </div>
+</section>
+<footer class="band">
+  <div class="wrap"><span>ostschrauber.de · Werkzeuge und Anleitungen für Simson-Schrauber</span><span><a href="../ueber.html">Über mich</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></span></div>
+</footer>
+<script>
+const M=[{"id": "sr41a", "n": "Spatz SR4-1 bis 1967", "s": "alt", "o": "350 cm³, laut alter Anleitung Motorenöl, heute meist Getriebeöl SAE 80"}, {"id": "sr41", "n": "Spatz SR4-1 ab 1967", "s": "alt", "o": "500 cm³ Getriebeöl SAE 80"}, {"id": "sr42", "n": "Star SR4-2 bis 1968", "s": "alt", "o": "500 cm³ Getriebeöl SAE 80"}, {"id": "sr421", "n": "Star SR4-2/1 ab 1968", "s": "alt", "o": "500 cm³ Getriebeöl SAE 80"}, {"id": "sr43", "n": "Sperber SR4-3", "s": "alt", "o": "500 cm³ Getriebeöl SAE 80"}, {"id": "sr44", "n": "Habicht SR4-4", "s": "alt", "o": "500 cm³ Getriebeöl SAE 80"}, {"id": "kr51", "n": "Schwalbe KR51", "s": "alt", "o": "500 cm³ Getriebeöl SAE 80"}, {"id": "kr511", "n": "Schwalbe KR51/1", "s": "alt", "o": "500 cm³ Getriebeöl SAE 80"}, {"id": "kr511s", "n": "Schwalbe KR51/1 S (Halbautomatik)", "s": "alt", "o": "500 cm³ Hydrauliköl HLP 46, kein Getriebeöl"}, {"id": "kr512", "n": "Schwalbe KR51/2", "s": "neu", "o": "400 cm³ Getriebeöl GL SAE 80"}, {"id": "s50", "n": "S50", "s": "neu", "o": "500 cm³ Getriebeöl SAE 80"}, {"id": "s51", "n": "S51", "s": "neu", "o": "400 cm³ Getriebeöl GL SAE 80"}, {"id": "s70", "n": "S70", "s": "neu", "o": "400 cm³ Getriebeöl GL SAE 80"}, {"id": "sr50", "n": "SR50", "s": "neu", "o": "400 cm³ Getriebeöl GL SAE 80"}];
+const P={"alt": [{"id": "filter", "t": "Kraftstofffilter im Benzinhahn reinigen", "iv": 1000, "l": null}, {"id": "kupplung", "t": "Kupplungsspiel prüfen, 2 bis 4 mm am Hebel", "iv": 1000, "l": null}, {"id": "oelstand", "t": "Getriebeölstand an der Kontrollschraube prüfen", "iv": 1000, "l": null}, {"id": "bremse", "t": "Bremsen und Bremslichtschalter prüfen und nachstellen", "iv": 1000, "l": null}, {"id": "kette", "t": "Kettenspannung und Spur prüfen", "iv": 1000, "l": null}, {"id": "luft", "t": "Luftfilter reinigen", "iv": 1000, "l": null}, {"id": "griff", "t": "Gasdrehgriff abschmieren, bei Handschaltung auch den Schaltdrehgriff", "iv": 1000, "l": null}, {"id": "kerze", "t": "Zündkerze prüfen, Elektrodenabstand 0,4 mm", "iv": 2000, "l": null}, {"id": "vergaser", "t": "Vergaser reinigen und einstellen", "iv": 2000, "l": "../anleitungen/vergaser.html"}, {"id": "zuendung", "t": "Unterbrecherabstand und Zündzeitpunkt prüfen", "iv": 2000, "l": "spickzettel.html"}, {"id": "ketteoel", "t": "Kette ölen", "iv": 2000, "l": null}, {"id": "koks", "t": "Zylinderkopf, Kolbenboden und Auspuff von Ölkohle befreien", "iv": 5000, "l": null}, {"id": "gwechsel", "t": "Getriebeöl wechseln, vorher mit Spülöl spülen", "iv": 8000, "l": null}, {"id": "zuege", "t": "Seilzüge nachstellen und ölen, Tachowelle ölen", "iv": 8000, "l": null}, {"id": "lager", "t": "Lenkungs- und Radlager nachstellen und schmieren, Bremsmechanismus schmieren", "iv": 8000, "l": null}], "neu": [{"id": "zuendung", "t": "Zündung prüfen", "pts": [3000, 8000, 15000], "l": "spickzettel.html"}, {"id": "vergaser", "t": "Vergasereinstellung prüfen", "pts": [3000, 8000, 15000], "l": "../anleitungen/vergaser.html"}, {"id": "elektrik", "t": "Elektrik und Bedienelemente prüfen", "pts": [3000, 8000, 15000], "l": null}, {"id": "kette", "t": "Kette spannen und schmieren", "pts": [3000, 8000, 15000], "l": null}, {"id": "filter", "t": "Kraftstofffilter im Benzinhahn reinigen", "pts": [3000, 8000, 15000], "l": null}, {"id": "schrauben", "t": "Schrauben an Motor und Fahrgestell nachziehen", "pts": [3000, 8000, 15000], "l": null}, {"id": "lager", "t": "Lenkkopf- und Radlager prüfen", "pts": [3000, 8000, 15000], "l": null}, {"id": "oelstand", "t": "Getriebeölstand kontrollieren", "pts": [3000, 8000, 15000], "l": null}, {"id": "luft", "t": "Nassluftfilter reinigen und ölen", "pts": [3000, 8000, 15000], "l": null}, {"id": "zuege", "t": "Bowdenzüge und Tachowelle ölen", "pts": [3000, 8000, 15000], "l": null}, {"id": "gwechsel", "t": "Getriebeöl wechseln", "pts": [8000, 15000], "l": null}, {"id": "auspuff", "t": "Auspuff reinigen", "pts": [5000, 11000, 15000], "l": null}]};
+const $=id=>document.getElementById(id),KEY="os-wartung";
+let st={model:"sr421",km:12000,last:{}};try{Object.assign(st,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const q=new URLSearchParams(location.search).get("modell");if(M.some(x=>x.id===q))st.model=q;
+const f=n=>n.toLocaleString("de-DE");
+function nextDue(t,km,last){
+ if(t.iv){return last!=null?last+t.iv:Math.max(t.iv,Math.ceil(km/t.iv)*t.iv)}
+ if(last!=null)return last+5000;
+ const pts=t.pts;for(const p of pts)if(p>=km)return p;
+ let p=15000;while(p<km)p+=5000;return p}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function buildLast(){const m=M.find(x=>x.id===st.model),L=st.last[m.s]||{};
+ $("last").innerHTML=P[m.s].map(t=>`<label>${t.t}<input type="number" inputmode="numeric" min="0" step="10" data-t="${t.id}" placeholder="zuletzt bei km" value="${L[t.id]??""}"></label>`).join("")}
+function run(){const m=M.find(x=>x.id===st.model),km=Math.max(0,+$("km").value||0);st.km=km;
+ const L=st.last[m.s]||{};
+ $("planInfo").textContent=(m.s==="alt"?"Pflegeschema der Betriebsanleitung (Vogelserie und Schwalbe KR51/KR51/1).":"Plan der Reparaturanleitung S51/1 (S-Reihe, KR51/2, SR50).")+" Getriebeöl: "+m.o+".";
+ const items=P[m.s].map(t=>{const last=L[t.id]!==undefined&&L[t.id]!==""?+L[t.id]:null;const due=nextDue(t,km,last);return {t,due,d:due-km,last}}).sort((a,b)=>a.d-b.d);
+ const groups=[["over","Überfällig",x=>x.d<0],["now","Jetzt fällig",x=>x.d>=0&&x.d<=300],["soon","Bald fällig",x=>x.d>300&&x.d<=1000],["later","Später",x=>x.d>1000]];
+ $("out").innerHTML=groups.map(([c,h,fn])=>{const g=items.filter(fn);if(!g.length)return"";
+  return `<div class="wpg ${c}"><h3>${h} <small>${g.length}</small></h3><ul>`+g.map(x=>`<li><span>${x.t.l?`<a href="${x.t.l}${x.t.l.startsWith("spick")?"?modell="+m.id:""}">${x.t.t}</a>`:x.t.t}${x.t.id==="gwechsel"?` <small>(${m.o})</small>`:""}</span><b>${x.d<0?"seit "+f(-x.d)+" km":"bei "+f(x.due)+" km"}</b></li>`).join("")+"</ul></div>"}).join("");
+ $("toSz").href="spickzettel.html?modell="+m.id;save()}
+$("model").value=st.model;$("km").value=st.km;buildLast();run();
+$("model").addEventListener("change",e=>{st.model=e.target.value;buildLast();run()});
+$("km").addEventListener("input",run);
+$("last").addEventListener("input",e=>{const i=e.target.closest("[data-t]");if(!i)return;const m=M.find(x=>x.id===st.model);(st.last[m.s]=st.last[m.s]||{})[i.dataset.t]=i.value;run()});
+$("print").addEventListener("click",()=>window.print());
+</script>
+</body>
+</html>

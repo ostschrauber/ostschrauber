@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simson Einstell-Spickzettel: Zündzeitpunkt, Kontaktabstand, Kerze · ostschrauber</title>
+<meta name="description" content="Zündzeitpunkt, Unterbrecherabstand, Zündkerze, Vergaser, Gemisch und Getriebeöl für Spatz, Star, Sperber, Habicht, Schwalbe, S50, S51, S70 und SR50 auf einen Blick. Zum Ausdrucken für die Garage.">
+<meta name="claude:search" content="Werkzeug auf ostschrauber.de: Einstell-Spickzettel für Simson. Modell wählen (14 Varianten von Spatz bis SR50, auch per ?modell=), dann Karte mit Zündzeitpunkt in mm vor OT, Unterbrecherabstand oder Elektronik, Zündkerze und Elektrodenabstand, Vergaser und Hauptdüse, Leerlaufdrehzahl, Kupplungsspiel, Gemisch und Getriebeöl. Drucken-Knopf, Links zu Wartungsplan, Lexikon und Vergaser-Anleitung. Darunter Tabelle aller Modelle, kurze Reihenfolge fürs Zündung-Einstellen und Quellen (Mopedfreunde-Motorentabelle, area-s51, MZA-Begleitheft).">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../css/basis.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">ost<span>schrauber</span></a>
+  <nav aria-label="Hauptmenü"><a href="../anleitungen/index.html">Anleitungen</a><a href="../rechner/index.html" aria-current="page">Rechner</a><a href="../lexikon/index.html">Lexikon</a><a href="../checklisten/index.html">Checklisten</a></nav>
+</header>
+
+<section class="band hero">
+  <div class="wrap">
+    <p class="kicker"><span>Werkzeug</span></p>
+    <h1>Einstell-Spickzettel</h1>
+    <p>Zündzeitpunkt, Kontaktabstand, Kerze und Vergaser für deine Simson auf einen Blick. Modell wählen, ausdrucken, in die Garage hängen.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap calc sz">
+    <label for="model">Dein Modell</label>
+    <select id="model"><optgroup label="Vogelserie"><option value="sr41a">Spatz SR4-1 bis 1967</option><option value="sr41">Spatz SR4-1 ab 1967</option><option value="sr42">Star SR4-2 bis 1968</option><option value="sr421">Star SR4-2/1 ab 1968</option><option value="sr43">Sperber SR4-3</option><option value="sr44">Habicht SR4-4</option></optgroup><optgroup label="Schwalbe"><option value="kr51">Schwalbe KR51</option><option value="kr511">Schwalbe KR51/1</option><option value="kr511s">Schwalbe KR51/1 S (Halbautomatik)</option><option value="kr512">Schwalbe KR51/2</option></optgroup><optgroup label="S-Reihe"><option value="s50">S50</option><option value="s51">S51</option><option value="s70">S70</option></optgroup><optgroup label="Roller"><option value="sr50">SR50</option></optgroup></select>
+    <h2 id="title" class="szh">Star SR4-2/1</h2>
+    <p class="hint" id="motor"></p>
+    <ul class="facts szf" id="out"></ul>
+    <div class="actions noprint"><button type="button" class="btn" id="print">Drucken</button><a class="btn ghost" id="toWp" href="wartungsplan.html">Wartungsplan für dieses Modell</a><a class="btn ghost" id="toLx" href="../lexikon/star.html">Im Lexikon</a></div>
+    <p class="disc">Werte für Serienmotoren im Originalzustand. Mit Tuning-Zylinder oder Nachbau-Zündung gelten die Angaben des Herstellers. Elektrodenabstand bei allen 0,4 mm.</p>
+  </div>
+</section>
+
+<section class="band noprint">
+  <div class="wrap narrow">
+    <h2>So stellst du die Zündung ein</h2>
+    <ol class="steps">
+      <li><strong>Erst der Kontaktabstand.</strong> Beim Unterbrecher stellst du zuerst den Abstand bei voll geöffnetem Kontakt auf 0,4 mm, denn er verschiebt auch den Zündzeitpunkt.</li>
+      <li><strong>Dann der Zündzeitpunkt.</strong> Messuhr ins Kerzengewinde, oberen Totpunkt suchen, Uhr nullen. Polrad zurück und in Laufrichtung auf den Wert vor OT drehen. Der Kontakt muss genau jetzt öffnen, das zeigt eine Prüflampe. Sonst die Grundplatte verdrehen.</li>
+      <li><strong>Bei Elektronik</strong> gibt es keinen Kontakt. Die Markierung am Polrad muss beim Wert vor OT über der Markierung an der Grundplatte stehen.</li>
+      <li><strong>Zum Schluss der Vergaser.</strong> Leerlauf erst einstellen, wenn die Zündung stimmt. Wie das geht, steht in der <a href="../anleitungen/vergaser.html">Vergaser-Anleitung</a>.</li>
+    </ol>
+
+    <h2>Alle Modelle im Überblick</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Modell</th><th>Motor</th><th>Zündzeitpunkt vor OT</th><th>Unterbrecher</th><th>Kerze</th><th>Vergaser</th></tr></thead>
+        <tbody><tr><td><a href="../lexikon/spatz.html">Spatz SR4-1 bis 1967</a></td><td>Sö 4-1 (Rheinmetall)</td><td>2,5 mm</td><td>0,4 mm</td><td>M14-240</td><td>NKJ 134-3, Hauptdüse 55</td></tr><tr><td><a href="../lexikon/spatz.html">Spatz SR4-1 ab 1967</a></td><td>M52 KH</td><td>1,5 mm</td><td>0,4 mm</td><td>M14-240</td><td>NKJ 134-3, Hauptdüse 55</td></tr><tr><td><a href="../lexikon/star.html">Star SR4-2 bis 1968</a></td><td>M53 KF</td><td>1,5 mm</td><td>0,4 mm</td><td>M14-240</td><td>16N1-1, Hauptdüse 62</td></tr><tr><td><a href="../lexikon/star.html">Star SR4-2/1 ab 1968</a></td><td>M53/1 KF</td><td>1,5 mm</td><td>0,4 mm</td><td>M14-240</td><td>16N1-6, Hauptdüse 50</td></tr><tr><td><a href="../lexikon/sperber.html">Sperber SR4-3</a></td><td>M54 KF</td><td>1,5 mm</td><td>0,4 mm</td><td>M14-260</td><td>16N1-3, Hauptdüse 80</td></tr><tr><td><a href="../lexikon/habicht.html">Habicht SR4-4</a></td><td>M54/11 KFL</td><td>1,5 mm</td><td>0,4 mm</td><td>M14-240</td><td>16N1-6, Hauptdüse 50</td></tr><tr><td><a href="../lexikon/schwalbe.html">Schwalbe KR51</a></td><td>M53 KHL / KFR</td><td>1,5 mm</td><td>0,4 mm</td><td>M14-240</td><td>16N1-1, Hauptdüse 62</td></tr><tr><td><a href="../lexikon/schwalbe.html">Schwalbe KR51/1</a></td><td>M53/1 KFR</td><td>1,5 mm</td><td>0,4 mm</td><td>M14-240</td><td>16N1-5, Hauptdüse 67</td></tr><tr><td><a href="../lexikon/schwalbe.html">Schwalbe KR51/1 S (Halbautomatik)</a></td><td>M53/11 AR</td><td>1,5 mm</td><td>0,4 mm</td><td>M14-260</td><td>16N1-5, Hauptdüse 67</td></tr><tr><td><a href="../lexikon/schwalbe.html">Schwalbe KR51/2</a></td><td>M531 / M541</td><td>1,8 mm</td><td>0,4 mm, bei KR51/2 L Elektronik, kein Unterbrecher</td><td>M14-260</td><td>16N1-12, Hauptdüse 67</td></tr><tr><td><a href="../lexikon/s50.html">S50</a></td><td>M53/2 KF</td><td>1,5 mm</td><td>0,4 mm, bei S50 B2 Elektronik, kein Unterbrecher</td><td>M14-260</td><td>16N1-8, Hauptdüse 70</td></tr><tr><td><a href="../lexikon/s51.html">S51</a></td><td>M531 / M541 / M542</td><td>1,8 mm</td><td>0,4 mm oder Elektronik, kein Unterbrecher, je nach Variante</td><td>M14-260</td><td>16N3-4, Hauptdüse 70, oder 16N1-11, Hauptdüse 72</td></tr><tr><td><a href="../lexikon/s70.html">S70</a></td><td>M741</td><td>1,4 mm</td><td>Elektronik, kein Unterbrecher</td><td>M14-260</td><td>16N3-5 oder 16N1-11, Hauptdüse 72</td></tr><tr><td><a href="../lexikon/sr50.html">SR50</a></td><td>M531 / M541 / M542</td><td>1,8 mm</td><td>0,4 mm oder Elektronik, kein Unterbrecher, je nach Variante</td><td>M14-260</td><td>16N3-2, Hauptdüse 70</td></tr></tbody>
+      </table>
+    </div>
+    <p class="hint">Welcher Motor bei dir steckt, steht als Typ auf dem Motorgehäuse, zum Beispiel M53/1 KF. Bei getauschten Motoren gilt der Wert des Motors, nicht des Modells.</p>
+
+    <h2>Quellen</h2>
+    <ul class="src">
+          <li><a href="http://www.mopedfreunde-oldenburg.de/html/simson_motoren.html">Motorentabelle der Mopedfreunde Oldenburg</a>: Zündzeitpunkt, Kontaktabstand, Kerze und Getriebeöl je Motor</li>
+          <li><a href="https://area-s51.de/pages/simson-s51-technische-daten">Technische Daten S51 bei area-s51.de</a> nach Betriebs- und Reparaturanleitung</li>
+          <li><a href="https://www.ostoase.de/mediafiles/Sonstiges/Vergaser-Begleitheft_BVF_16N1.pdf">Begleitheft BVF 16N1 von MZA</a>: Vergaser und Hauptdüsen</li>
+        </ul>
+    <p class="hint">Fehler gefunden? Schreib an <a href="mailto:kontakt.ostschrauber@gmail.com">kontakt.ostschrauber@gmail.com</a>.</p>
+  </div>
+</section>
+<footer class="band">
+  <div class="wrap"><span>ostschrauber.de · Werkzeuge und Anleitungen für Simson-Schrauber</span><span><a href="../ueber.html">Über mich</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></span></div>
+</footer>
+<script>
+const M=[{"id": "sr41a", "g": "Vogelserie", "n": "Spatz SR4-1 bis 1967", "mo": "Sö 4-1 (Rheinmetall)", "z": "2,5 mm", "u": "0,4 mm", "k": "M14-240", "v": "NKJ 134-3, Hauptdüse 55", "gm": "1:33", "o": "350 cm³, laut alter Anleitung Motorenöl, heute meist Getriebeöl SAE 80", "lx": "spatz", "s": "alt"}, {"id": "sr41", "g": "Vogelserie", "n": "Spatz SR4-1 ab 1967", "mo": "M52 KH", "z": "1,5 mm", "u": "0,4 mm", "k": "M14-240", "v": "NKJ 134-3, Hauptdüse 55", "gm": "1:33, mit Nadellager 1:50", "o": "500 cm³ Getriebeöl SAE 80", "lx": "spatz", "s": "alt"}, {"id": "sr42", "g": "Vogelserie", "n": "Star SR4-2 bis 1968", "mo": "M53 KF", "z": "1,5 mm", "u": "0,4 mm", "k": "M14-240", "v": "16N1-1, Hauptdüse 62", "gm": "1:33, mit Nadellager 1:50", "o": "500 cm³ Getriebeöl SAE 80", "lx": "star", "s": "alt"}, {"id": "sr421", "g": "Vogelserie", "n": "Star SR4-2/1 ab 1968", "mo": "M53/1 KF", "z": "1,5 mm", "u": "0,4 mm", "k": "M14-240", "v": "16N1-6, Hauptdüse 50", "gm": "1:33, mit Nadellager 1:50", "o": "500 cm³ Getriebeöl SAE 80", "lx": "star", "s": "alt"}, {"id": "sr43", "g": "Vogelserie", "n": "Sperber SR4-3", "mo": "M54 KF", "z": "1,5 mm", "u": "0,4 mm", "k": "M14-260", "v": "16N1-3, Hauptdüse 80", "gm": "1:33, mit Nadellager 1:50", "o": "500 cm³ Getriebeöl SAE 80", "lx": "sperber", "s": "alt"}, {"id": "sr44", "g": "Vogelserie", "n": "Habicht SR4-4", "mo": "M54/11 KFL", "z": "1,5 mm", "u": "0,4 mm", "k": "M14-240", "v": "16N1-6, Hauptdüse 50", "gm": "1:33, mit Nadellager 1:50", "o": "500 cm³ Getriebeöl SAE 80", "lx": "habicht", "s": "alt"}, {"id": "kr51", "g": "Schwalbe", "n": "Schwalbe KR51", "mo": "M53 KHL / KFR", "z": "1,5 mm", "u": "0,4 mm", "k": "M14-240", "v": "16N1-1, Hauptdüse 62", "gm": "1:33, mit Nadellager 1:50", "o": "500 cm³ Getriebeöl SAE 80", "lx": "schwalbe", "s": "alt"}, {"id": "kr511", "g": "Schwalbe", "n": "Schwalbe KR51/1", "mo": "M53/1 KFR", "z": "1,5 mm", "u": "0,4 mm", "k": "M14-240", "v": "16N1-5, Hauptdüse 67", "gm": "1:33, mit Nadellager 1:50", "o": "500 cm³ Getriebeöl SAE 80", "lx": "schwalbe", "s": "alt"}, {"id": "kr511s", "g": "Schwalbe", "n": "Schwalbe KR51/1 S (Halbautomatik)", "mo": "M53/11 AR", "z": "1,5 mm", "u": "0,4 mm", "k": "M14-260", "v": "16N1-5, Hauptdüse 67", "gm": "1:33, mit Nadellager 1:50", "o": "500 cm³ Hydrauliköl HLP 46, kein Getriebeöl", "lx": "schwalbe", "s": "alt"}, {"id": "kr512", "g": "Schwalbe", "n": "Schwalbe KR51/2", "mo": "M531 / M541", "z": "1,8 mm", "u": "0,4 mm, bei KR51/2 L Elektronik, kein Unterbrecher", "k": "M14-260", "v": "16N1-12, Hauptdüse 67", "gm": "1:50", "o": "400 cm³ Getriebeöl GL SAE 80", "lx": "schwalbe", "s": "neu"}, {"id": "s50", "g": "S-Reihe", "n": "S50", "mo": "M53/2 KF", "z": "1,5 mm", "u": "0,4 mm, bei S50 B2 Elektronik, kein Unterbrecher", "k": "M14-260", "v": "16N1-8, Hauptdüse 70", "gm": "1:50", "o": "500 cm³ Getriebeöl SAE 80", "lx": "s50", "s": "neu"}, {"id": "s51", "g": "S-Reihe", "n": "S51", "mo": "M531 / M541 / M542", "z": "1,8 mm", "u": "0,4 mm oder Elektronik, kein Unterbrecher, je nach Variante", "k": "M14-260", "v": "16N3-4, Hauptdüse 70, oder 16N1-11, Hauptdüse 72", "gm": "1:50", "o": "400 cm³ Getriebeöl GL SAE 80", "lx": "s51", "s": "neu"}, {"id": "s70", "g": "S-Reihe", "n": "S70", "mo": "M741", "z": "1,4 mm", "u": "Elektronik, kein Unterbrecher", "k": "M14-260", "v": "16N3-5 oder 16N1-11, Hauptdüse 72", "gm": "1:50", "o": "400 cm³ Getriebeöl GL SAE 80", "lx": "s70", "s": "neu"}, {"id": "sr50", "g": "Roller", "n": "SR50", "mo": "M531 / M541 / M542", "z": "1,8 mm", "u": "0,4 mm oder Elektronik, kein Unterbrecher, je nach Variante", "k": "M14-260", "v": "16N3-2, Hauptdüse 70", "gm": "1:50", "o": "400 cm³ Getriebeöl GL SAE 80", "lx": "sr50", "s": "neu"}];
+const $=id=>document.getElementById(id),KEY="os-spick";
+function show(id){const m=M.find(x=>x.id===id)||M[3];$("model").value=m.id;
+ $("title").textContent=m.n;$("motor").textContent="Motor "+m.mo;
+ const t=[["Zündzeitpunkt",m.z+" vor OT"],["Unterbrecher",m.u],["Zündkerze",m.k+", Abstand 0,4 mm"],["Vergaser",m.v],["Leerlauf","1200 bis 1600 /min, warm"],["Kupplungsspiel","2 bis 4 mm am Hebel"],["Gemisch",m.gm],["Getriebeöl",m.o]];
+ $("out").innerHTML=t.map(([k,v])=>`<li><small>${k}</small><strong>${v}</strong></li>`).join("");
+ $("toWp").href="wartungsplan.html?modell="+m.id;$("toLx").href="../lexikon/"+m.lx+".html";
+ try{localStorage.setItem(KEY,m.id)}catch(e){}}
+$("model").addEventListener("change",e=>show(e.target.value));
+$("print").addEventListener("click",()=>window.print());
+let q=new URLSearchParams(location.search).get("modell"),s=null;try{s=localStorage.getItem(KEY)}catch(e){}
+show(M.some(x=>x.id===q)?q:(s&&M.some(x=>x.id===s)?s:"sr421"));
+</script>
+</body>
+</html>
