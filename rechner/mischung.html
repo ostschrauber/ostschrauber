@@ -302,7 +302,7 @@ const OILT=[
 let oilSel="teil";
 function drawOil(){$("oilTabs").innerHTML=OILT.map(o=>`<button type="button" class="chip" role="tab" data-o2="${o.id}" aria-selected="${o.id===oilSel}" aria-pressed="${o.id===oilSel}">${o.t}</button>`).join("");
  const o=OILT.find(x=>x.id===oilSel);$("oilPanel").innerHTML=`<strong>${o.h}</strong><p style="margin:4px 0 0">${o.p}</p><p class="hint" style="margin-top:4px">Passt für: ${o.b}</p>`;
- $("shopLink").textContent=o.l;$("shopLink").dataset.slot=o.slot}
+ $("shopLink").textContent=o.l;$("shopLink").dataset.slot=o.slot;$("shopLink").dataset.shop=o.slot==="messbecher"?"amazon":"mza"}
 $("oilTabs").addEventListener("click",e=>{const b=e.target.closest("[data-o2]");if(b){oilSel=b.dataset.o2;drawOil()}});
 drawOil();
 $("shopLink").addEventListener("click",e=>{if($("shopLink").getAttribute("href")==="#"){e.preventDefault();$("adNote").textContent="Dieser Shop-Link wird gerade eingerichtet und ist bald da. Hinweis: Das werden Partnerlinks (Werbung)."}});
