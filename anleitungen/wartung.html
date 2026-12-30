@@ -115,7 +115,8 @@
     </article>
 
     <nav class="toc" aria-label="Inhalt">
-      <b>Inhalt</b>
+      <details class="tocd" open>
+      <summary>Inhalt</summary>
       <ol>
         <li><a href="#alle">Alle Anleitungen</a></li>
         <li><a href="#vor-fahrt">Vor jeder Fahrt</a></li>
@@ -125,6 +126,7 @@
         <li><a href="#winter">Vor dem Winter</a></li>
         <li><a href="#probleme">Bei Problemen</a></li>
       </ol>
+      </details>
     </nav>
   </div>
 </main>
@@ -132,5 +134,6 @@
 <footer class="band">
   <div class="wrap"><span>ostschrauber.de · Werkzeuge und Anleitungen für Simson-Schrauber</span><span><a href="../ueber.html">Über mich</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></span></div>
 </footer>
+<script>if(matchMedia("(max-width:960px)").matches)document.querySelectorAll("details.tocd").forEach(function(d){d.open=false;d.addEventListener("click",function(e){if(e.target.closest("a"))d.open=false})})</script>
 </body>
 </html>

@@ -241,3 +241,12 @@ ul.wlist li .go{flex:none;display:inline-flex;align-items:center;min-height:44px
 ul.aguides{list-style:none;padding:0;margin:12px 0 8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px}
 ul.aguides a{display:flex;align-items:center;min-height:48px;padding:8px 14px;border:2px solid var(--ink);border-radius:4px;background:var(--bg);color:var(--ink);font-weight:700;text-decoration:none;box-shadow:4px 4px 0 var(--red)}
 ul.aguides a:hover{border-color:var(--red)}
+.tocd>summary{list-style:none;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:800;font-size:20px;margin-bottom:6px;pointer-events:none}
+.tocd>summary::-webkit-details-marker{display:none}
+@media(max-width:960px){
+.guide .toc{position:static;padding:0 16px}
+.tocd>summary{pointer-events:auto;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:48px;margin:0}
+.tocd>summary::after{content:"aufklappen";font-family:Barlow,sans-serif;font-style:normal;font-weight:700;font-size:14px;color:var(--red)}
+.tocd[open]>summary::after{content:"zuklappen"}
+.tocd[open]{padding-bottom:14px}
+}
