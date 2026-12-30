@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simson Zündkerze prüfen, reinigen und einstellen (0,4 mm) · ostschrauber</title>
 <meta name="description" content="Simson-Zündkerze prüfen in 10 Minuten: Kerzenbild lesen, reinigen, Elektrodenabstand 0,4 mm einstellen, Funkenprobe. Was tun bei keinem Funken, welche Kerze in welches Modell.">
-<meta name="claude:search" content="Anleitung auf ostschrauber.de: Zündkerze einer Simson prüfen. Warnung Motor nicht über Kerzenstecker ausmachen, Schritte (Kerzenbild, reinigen, Abstand 0,4 mm, Masseelektrode biegen, Funkenprobe, einschrauben), Fehlersuche ohne Funken, Kerzenstecker jährlich reinigen, Wärmewert 240 oder 260 je nach Modell. Teil der Wartungsübersicht.">
+<meta name="claude:search" content="Anleitung auf ostschrauber.de: Zündkerze einer Simson prüfen. Warnung Motor nicht über Kerzenstecker ausmachen, Schritte (Kerzenbild, reinigen, Abstand 0,4 mm, Masseelektrode biegen, Funkenprobe, einschrauben), Fehlersuche ohne Funken, Kerzenstecker jährlich reinigen, Wärmewert 240 oder 260 je nach Modell. Teil der Wartungsübersicht. Mit Modellauswahl oben (im Browser gemerkt): die Schritte passen sich an Spatz, Star, Sperber, Habicht, Schwalbe KR51/1, KR51/2, S50, S51, S70 oder SR50 an, mit Hinweis, wo keine Werksangabe vorliegt.">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="../css/basis.css">
 </head>
@@ -32,6 +32,7 @@
         <li><small>Elektrodenabstand</small><strong>0,4 mm</strong></li>
         <li><small>Schwierigkeit</small><strong>Leicht</strong></li>
       </ul>
+      <div class="mbox noprint"><label for="mw">Dein Moped</label><select id="mw" class="mwahl"><option value="">Alle Modelle zeigen</option><option value="spatz">Spatz SR4-1</option><option value="star">Star SR4-2</option><option value="sperber">Sperber SR4-3</option><option value="habicht">Habicht SR4-4</option><option value="kr51">Schwalbe KR51 und KR51/1</option><option value="kr512">Schwalbe KR51/2</option><option value="s50">S50</option><option value="s51">S51</option><option value="s70">S70</option><option value="sr50">SR50 Roller</option></select><span class="mnow" aria-live="polite"></span><p class="hint">Die Schritte unten passen sich deinem Moped an. Die Auswahl wird in deinem Browser gemerkt und gilt für alle Wartungsanleitungen.</p></div>
       <div class="tip warn"><strong>Mach den Motor nie aus, indem du den Kerzenstecker abziehst.</strong> Davor warnt schon die Werksanleitung, die Zündspule kann dabei kaputtgehen.</div>
       <div class="needbox" id="material">
         <h3>Das brauchst du</h3>
@@ -67,8 +68,8 @@
       <p>Im Stecker sammeln sich Öl und Schmutz, darüber kann der Zündstrom abwandern. Laut Werksanleitung reinigst du ihn einmal im Jahr: abziehen, innen mit Waschbenzin säubern, trocken reiben und dabei Kabel und Gummimuffe ansehen.</p>
 
       <h2 id="welche">Welche Kerze?</h2>
-      <p>Ältere Motoren wie Star und Spatz bekommen meist eine Kerze mit Wärmewert 240, Sperber, S50, S51 und die späteren Motoren 260. Den Wert für dein Modell zeigt der <a href="../rechner/spickzettel.html">Einstell-Spickzettel</a>. Eine Kerze mit zu niedrigem Wärmewert glüht und der Motor knallt, eine mit zu hohem verrußt schneller.</p>
-
+      <p>Den genauen Wert für dein Modell zeigt der <a href="../rechner/spickzettel.html">Einstell-Spickzettel</a>. Eine Kerze mit zu niedrigem Wärmewert glüht und der Motor knallt, eine mit zu hohem verrußt schneller.</p>
+<div class="mvs"><div class="mv" data-m="spatz star"><b class="ml">Spatz und Star:</b> meist Wärmewert 240.</div><div class="mv" data-m="sperber habicht kr51 kr512 s50 s51 s70 sr50"><b class="ml">Sperber, Habicht, Schwalbe, S50, S51, S70, SR50:</b> meist Wärmewert 260.</div></div>
       <h2 id="quellen">Quellen</h2>
       <ul class="src">
         <li><a href="http://simsonmuzeum.cz/wp-content/uploads/2017/09/Betriebsanleitung_Schwalbe_alt.pdf">Betriebsanleitung Schwalbe KR51/1 (gilt auch für Star SR4-2/1)</a></li>
@@ -96,6 +97,7 @@
 <footer class="band">
   <div class="wrap"><span>ostschrauber.de · Werkzeuge und Anleitungen für Simson-Schrauber</span><span><a href="../ueber.html">Über mich</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></span></div>
 </footer>
+<script src="modell.js" defer></script>
 <script>if(matchMedia("(max-width:960px)").matches)document.querySelectorAll("details.tocd").forEach(function(d){d.open=false;d.addEventListener("click",function(e){if(e.target.closest("a"))d.open=false})})</script>
 </body>
 </html>
