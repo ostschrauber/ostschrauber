@@ -208,7 +208,6 @@ ol.legende{list-style:upper-alpha}
 .szh{font-size:clamp(28px,3.6vw,40px);margin:22px 0 2px}
 .szf{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin:14px 0 18px}
 .szf strong{font-size:19px;line-height:1.25;display:block;margin-top:2px}
-ol.steps{padding-left:22px}ol.steps li{margin-bottom:10px}
 .wpin{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;max-width:640px}
 @media(max-width:560px){.wpin{grid-template-columns:minmax(0,1fr)}}
 .wpg{margin:18px 0;border:2px solid var(--edge);border-radius:4px;overflow:hidden}
@@ -225,3 +224,9 @@ ol.steps{padding-left:22px}ol.steps li{margin-bottom:10px}
 @media print{header.top,footer,.noprint,.hero p,.kicker{display:none!important}.hero{padding:0!important;background:none!important}.hero::after{display:none}.calc{margin:0!important;box-shadow:none!important;border:0!important}body{font-size:12pt}}
 .wpg li{flex-wrap:wrap}.wpg li span{flex:1 1 200px;min-width:0}
 .sz~section td:nth-child(3),.sz~section td:nth-child(5){white-space:nowrap}
+ul.check{list-style:none;padding:0;margin:12px 0}
+ul.check li{border:2px solid var(--ink);border-radius:4px;margin-bottom:8px;background:var(--paper)}
+ul.check label{display:flex;gap:12px;align-items:center;padding:8px 12px;min-height:44px;cursor:pointer;font-size:16px;color:var(--ink);font-weight:400}
+ul.check input{width:22px;height:22px;min-height:0;flex:none;margin:0;padding:0;accent-color:var(--red)}
+ul.check li:has(input:checked){opacity:.65}
+@media print{ul.check li{break-inside:avoid;background:none}}
