@@ -196,3 +196,5 @@ ol.legende{list-style:upper-alpha}
 .needbox{border:3px solid var(--ink);border-radius:6px;padding:16px 20px;margin:20px 0;background:var(--card,transparent)}
 .needbox h3{margin:0 0 8px}.needbox ul{margin:0 0 8px;padding-left:20px}.needbox li{margin-bottom:6px}.needbox .hint{margin:0;font-size:14px;color:var(--mute)}
 .guide .needbox h3{margin-top:0}
+.spec .tdnote{display:block;margin-top:4px;font-size:14px;line-height:1.45;color:var(--mute)}
+.lex .facts{grid-template-columns:repeat(auto-fit,minmax(122px,1fr))}.lex .facts li{padding:10px 12px}.lex .facts strong{font-size:20px}
