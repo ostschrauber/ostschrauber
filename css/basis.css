@@ -260,3 +260,7 @@ ul.aguides a:hover{border-color:var(--red)}
 .mv .ml{display:block;font-size:14px;color:var(--red)}
 .mv[hidden]{display:none}
 li .mvs{margin-top:4px}
+.lage svg+svg{margin-top:14px}
+.lleg{list-style:none;padding:0;margin:10px 0 0;font-size:15px}
+.lleg li{margin:4px 0;display:flex;gap:8px;align-items:baseline}
+.lleg b{display:inline-flex;justify-content:center;align-items:center;flex:0 0 26px;height:26px;border:2.5px solid var(--ink);border-radius:50%;font-size:14px}
