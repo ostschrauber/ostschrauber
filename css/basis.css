@@ -230,3 +230,11 @@ ul.check label{display:flex;gap:12px;align-items:center;padding:8px 12px;min-hei
 ul.check input{width:22px;height:22px;min-height:0;flex:none;margin:0;padding:0;accent-color:var(--red)}
 ul.check li:has(input:checked){opacity:.65}
 @media print{ul.check li{break-inside:avoid;background:none}}
+ul.wlist{list-style:none;padding:0;margin:12px 0 8px}
+ul.wlist li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;border-left:6px solid var(--red);background:var(--paper);padding:10px 14px;margin-bottom:8px;border-radius:0 4px 4px 0}
+ul.wlist li strong{flex:1 1 100%}
+ul.wlist li span{flex:1 1 240px;color:var(--mute);font-size:15px}
+ul.wlist li .go{flex:none;display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--red)}
+.toc .tocback{margin:12px 0 0;font-weight:700}
+.szf li a{display:inline-flex;align-items:center;min-height:32px;margin-top:6px;font-size:14px;font-weight:700;color:var(--red)}
+.cardsh{margin:8px 0 14px}.cards+.cardsh{margin-top:40px}

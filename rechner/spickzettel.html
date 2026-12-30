@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simson Einstell-Spickzettel: Zündzeitpunkt, Kontaktabstand, Kerze · ostschrauber</title>
 <meta name="description" content="Zündzeitpunkt, Unterbrecherabstand, Zündkerze, Vergaser, Gemisch und Getriebeöl für Spatz, Star, Sperber, Habicht, Schwalbe, S50, S51, S70 und SR50 auf einen Blick. Zum Ausdrucken für die Garage.">
-<meta name="claude:search" content="Werkzeug auf ostschrauber.de: Einstell-Spickzettel für Simson. Modell wählen (14 Varianten von Spatz bis SR50, auch per ?modell=), dann Karte mit Zündzeitpunkt in mm vor OT, Unterbrecherabstand oder Elektronik, Zündkerze und Elektrodenabstand, Vergaser und Hauptdüse, Leerlaufdrehzahl, Kupplungsspiel, Gemisch und Getriebeöl. Drucken-Knopf, Links zu Wartungsplan, Lexikon und Vergaser-Anleitung. Darunter Tabelle aller Modelle, kurze Reihenfolge fürs Zündung-Einstellen und Quellen (Mopedfreunde-Motorentabelle, area-s51, MZA-Begleitheft).">
+<meta name="claude:search" content="Werkzeug auf ostschrauber.de: Einstell-Spickzettel für Simson. Modell wählen (14 Varianten von Spatz bis SR50, auch per ?modell=), dann Karte mit Zündzeitpunkt in mm vor OT, Unterbrecherabstand oder Elektronik, Zündkerze und Elektrodenabstand, Vergaser und Hauptdüse, Leerlaufdrehzahl, Kupplungsspiel, Gemisch und Getriebeöl. Drucken-Knopf, Links zur Wartungsübersicht, Lexikon und Vergaser-Anleitung. Darunter Tabelle aller Modelle, kurze Reihenfolge fürs Zündung-Einstellen und Quellen (Mopedfreunde-Motorentabelle, area-s51, MZA-Begleitheft).">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="../css/basis.css">
 </head>
@@ -30,7 +30,7 @@
     <h2 id="title" class="szh">Star SR4-2/1</h2>
     <p class="hint" id="motor"></p>
     <ul class="facts szf" id="out"></ul>
-    <div class="actions noprint"><button type="button" class="btn" id="print">Drucken</button><a class="btn ghost" id="toWp" href="wartungsplan.html">Wartungsplan für dieses Modell</a><a class="btn ghost" id="toLx" href="../lexikon/star.html">Im Lexikon</a></div>
+    <div class="actions noprint"><button type="button" class="btn" id="print">Drucken</button><a class="btn ghost" href="../anleitungen/wartung.html">Wartung Schritt für Schritt</a><a class="btn ghost" id="toLx" href="../lexikon/star.html">Im Lexikon</a></div>
     <p class="disc">Werte für Serienmotoren im Originalzustand. Mit Tuning-Zylinder oder Nachbau-Zündung gelten die Angaben des Herstellers. Elektrodenabstand bei allen 0,4 mm.</p>
   </div>
 </section>
@@ -40,10 +40,11 @@
     <h2>So stellst du die Zündung ein</h2>
     <ol class="steps">
       <li><strong>Erst der Kontaktabstand.</strong> Beim Unterbrecher stellst du zuerst den Abstand bei voll geöffnetem Kontakt auf 0,4 mm, denn er verschiebt auch den Zündzeitpunkt.</li>
-      <li><strong>Dann der Zündzeitpunkt.</strong> Messuhr ins Kerzengewinde, oberen Totpunkt suchen, Uhr nullen. Polrad zurück und in Laufrichtung auf den Wert vor OT drehen. Der Kontakt muss genau jetzt öffnen, das zeigt eine Prüflampe. Sonst die Grundplatte verdrehen.</li>
+      <li><strong>Dann der Zündzeitpunkt.</strong> Messuhr ins Kerzengewinde, oberen Totpunkt suchen, Uhr nullen. Polrad zurück und in Laufrichtung auf den Wert vor OT drehen. Der Kontakt muss genau jetzt öffnen, das zeigt ein Streifen Folie zwischen den Kontakten oder eine Prüflampe. Sonst die Grundplatte verdrehen.</li>
       <li><strong>Bei Elektronik</strong> gibt es keinen Kontakt. Die Markierung am Polrad muss beim Wert vor OT über der Markierung an der Grundplatte stehen.</li>
       <li><strong>Zum Schluss der Vergaser.</strong> Leerlauf erst einstellen, wenn die Zündung stimmt. Wie das geht, steht in der <a href="../anleitungen/vergaser.html">Vergaser-Anleitung</a>.</li>
     </ol>
+    <p>Ausführlich mit allen Schritten: <a href="../anleitungen/zuendung.html">Zündung einstellen</a>. Was sonst regelmäßig dran ist, steht in der <a href="../anleitungen/wartung.html">Wartungsübersicht</a>.</p>
 
     <h2>Alle Modelle im Überblick</h2>
     <div class="scroll">
@@ -71,9 +72,9 @@ const M=[{"id": "sr41a", "g": "Vogelserie", "n": "Spatz SR4-1 bis 1967", "mo": "
 const $=id=>document.getElementById(id),KEY="os-spick";
 function show(id){const m=M.find(x=>x.id===id)||M[3];$("model").value=m.id;
  $("title").textContent=m.n;$("motor").textContent="Motor "+m.mo;
- const t=[["Zündzeitpunkt",m.z+" vor OT"],["Unterbrecher",m.u],["Zündkerze",m.k+", Abstand 0,4 mm"],["Vergaser",m.v],["Leerlauf","1200 bis 1600 /min, warm"],["Kupplungsspiel","2 bis 4 mm am Hebel"],["Gemisch",m.gm],["Getriebeöl",m.o]];
- $("out").innerHTML=t.map(([k,v])=>`<li><small>${k}</small><strong>${v}</strong></li>`).join("");
- $("toWp").href="wartungsplan.html?modell="+m.id;$("toLx").href="../lexikon/"+m.lx+".html";
+ const A="../anleitungen/",t=[["Zündzeitpunkt",m.z+" vor OT",A+"zuendung.html"],["Unterbrecher",m.u,A+"zuendung.html#unterbrecher"],["Zündkerze",m.k+", Abstand 0,4 mm",A+"zuendkerze.html"],["Vergaser",m.v,A+"vergaser.html"],["Leerlauf","1200 bis 1600 /min, warm",A+"vergaser.html#einbau"],["Kupplungsspiel","10 bis 20 mm am Hebelende",A+"kupplung.html"],["Gemisch",m.gm,"mischung.html"],["Getriebeöl",m.o,A+"getriebeoel.html"]];
+ $("out").innerHTML=t.map(([k,v,h])=>`<li><small>${k}</small><strong>${v}</strong><a class="noprint" href="${h}">So geht's</a></li>`).join("");
+ $("toLx").href="../lexikon/"+m.lx+".html";
  try{localStorage.setItem(KEY,m.id)}catch(e){}}
 $("model").addEventListener("change",e=>show(e.target.value));
 $("print").addEventListener("click",()=>window.print());

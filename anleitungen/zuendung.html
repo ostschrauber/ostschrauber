@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simson Zündung einstellen: Unterbrecherabstand und Zündzeitpunkt · ostschrauber</title>
+<meta name="description" content="Simson-Zündung Schritt für Schritt einstellen: Unterbrecherabstand 0,4 mm, Zündzeitpunkt 1,5 mm (Star, Schwalbe, S50) oder 1,8 mm vor OT (S51) mit Messuhr. Mit Werten für alle Motoren.">
+<meta name="claude:search" content="Anleitung auf ostschrauber.de: Unterbrecherzündung einer Simson einstellen. Zündungstypen SLMZ, SLPZ, SLEZ mit Modellen, Werte (Sö 4-1 2,5 mm, M52/M53/M54 1,5 mm, M531/M541 1,8 mm, M741 1,4 mm vor OT, Kontaktabstand 0,4 mm, 0,35 bis 0,45), Schritte Unterbrecherabstand und Zündzeitpunkt mit Messuhr und Folie, Markierungen ab 1977, Fehlerbilder. Teil der Wartungsübersicht.">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../css/basis.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">ost<span>schrauber</span></a>
+  <nav aria-label="Hauptmenü"><a href="../anleitungen/index.html" aria-current="page">Anleitungen</a><a href="../rechner/index.html">Rechner</a><a href="../lexikon/index.html">Lexikon</a><a href="../checklisten/index.html">Checklisten</a></nav>
+</header>
+
+<section class="band hero sub">
+  <div class="wrap">
+    <p class="kicker"><span>Anleitung · Wartung</span></p>
+    <h1>Zündung einstellen: Unterbrecher und Zündzeitpunkt</h1>
+    <p>Ein falsch eingestellter Unterbrecher ist hinter vielen Startproblemen. Mit Fühlerlehre, Messuhr und etwas Ruhe stellst du ihn in einer Stunde selbst ein.</p>
+  </div>
+</section>
+
+<main class="band">
+  <div class="wrap guide">
+    <article>
+      <ul class="facts">
+        <li><small>Wie oft</small><strong>einmal pro Saison</strong></li>
+        <li><small>Zeit</small><strong>ca. 1 Std.</strong></li>
+        <li><small>Schwierigkeit</small><strong>Mittel</strong></li>
+        <li><small>Gilt für</small><strong>Unterbrecherzündung</strong></li>
+      </ul>
+      <div class="tip warn"><strong>Erst den Unterbrecherabstand, dann den Zündzeitpunkt.</strong> Der Abstand verschiebt den Zündzeitpunkt mit. Hat deine Simson eine Elektronikzündung (rotes Polrad, kein Unterbrecher), musst du normalerweise gar nichts nachstellen.</div>
+      <div class="needbox" id="material">
+        <h3>Das brauchst du</h3>
+        <ul>
+          <li data-slot="zd-fuehler"><b>Fühlerlehre</b> mit 0,4 mm</li>
+          <li data-slot="zd-messuhr"><b>Messuhr</b> mit Adapter für das Kerzengewinde M14</li>
+          <li data-slot="zd-abzieher"><b>Polradabzieher</b>, nur wenn du den Unterbrecher tauschen musst</li>
+          <li data-slot="zd-folie"><b>Dünne Folie</b> (0,03 mm, zum Beispiel Zigarettenpapier) oder eine Prüflampe</li>
+          <li data-slot="zd-unterbrecher"><b>Unterbrecher und Kondensator</b> als Ersatz, wenn die Kontakte verbrannt sind</li>
+          <li><b>Ein paar Tropfen Öl</b> für den Schmierfilz</li>
+        </ul>
+        <p class="hint">Hier kommen bald passende Shop-Links hin. Das werden Partnerlinks, sie sind dann als Werbung gekennzeichnet.</p>
+      </div>
+      <p>Diese Anleitung gehört zur <a href="wartung.html">Wartungsübersicht</a>. Dort siehst du, was wann dran ist.</p>
+
+      <h2 id="typ">Welche Zündung hat deine Simson?</h2>
+      <div class="scroll"><table><thead><tr><th>Zündung</th><th>Erkennst du an</th><th>Serienmäßig in</th></tr></thead><tbody><tr><td>Schwunglicht-Magnetzünder (SLMZ), mit Unterbrecher</td><td>Zündspule auf der Grundplatte, schwarzes Polrad</td><td>Spatz, Star, KR51, KR51/1, S50 N und B</td></tr><tr><td>Schwunglicht-Primärzünder (SLPZ), mit Unterbrecher</td><td>Zündspule außen am Rahmen, schwarzes Polrad</td><td>Sperber, Habicht, KR51/1 S, S50 B1, KR51/2 N und E, S51 N, B1-3, B1-4, SR50 N und B</td></tr><tr><td>Elektronikzündung (SLEZ), ohne Unterbrecher</td><td>rotes Polrad, gelber oder oranger Geber statt Unterbrecher</td><td>zum Beispiel S50 B2, S51 B2-4, S70, späte SR50</td></tr></tbody></table></div>
+      <p>Nachgerüstete Zündungen wie die Vape haben eigene Vorgaben. Die Liste stammt von den Mopedfreunden Oldenburg, im Zweifel zählt, was bei dir verbaut ist.</p>
+
+      <h2 id="werte">Die Werte</h2>
+      <div class="scroll"><table><thead><tr><th>Motor</th><th>Zündzeitpunkt vor OT</th><th>Kontaktabstand</th></tr></thead><tbody><tr><td>Sö 4-1 (Spatz bis 1967)</td><td>2,5 mm</td><td>0,4 mm</td></tr><tr><td>M52, M53, M54 (Spatz ab 1967, Star, Sperber, Habicht, KR51, KR51/1, S50)</td><td>1,5 mm</td><td>0,4 mm</td></tr><tr><td>M531, M541, M542 (S51, KR51/2, SR50)</td><td>1,8 mm</td><td>0,4 mm</td></tr><tr><td>M741 (S70)</td><td>1,4 mm</td><td>Elektronik</td></tr></tbody></table></div>
+      <p>Der Kontaktabstand darf zwischen 0,35 und 0,45 mm liegen. Die Werte für dein Modell zeigt dir auch der <a href="../rechner/spickzettel.html">Einstell-Spickzettel</a>.</p>
+
+      <h2 id="unterbrecher">Unterbrecherabstand einstellen</h2>
+      <ol class="steps">
+        <li><strong>Zündung aus, Zündkerze raus.</strong> Dann lässt sich der Motor leicht von Hand drehen.</li>
+        <li><strong>Deckel über der Zündung abschrauben</strong>, damit du durch die Fenster im Polrad an den Unterbrecher kommst.</li>
+        <li><strong>Kontakte ansehen.</strong> Sind sie verölt, mit einem sauberen Lappen und Waschbenzin reinigen. Sind sie verbrannt oder haben einen Krater, Polrad mit dem Abzieher abnehmen und Unterbrecher tauschen.</li>
+        <li><strong>Polrad drehen, bis die Kontakte am weitesten offen sind.</strong> Das ist etwa im oberen Totpunkt der Fall.</li>
+        <li><strong>Abstand mit der Fühlerlehre messen.</strong> Die 0,4-mm-Lehre soll sich mit leichtem Widerstand durchziehen lassen.</li>
+        <li><strong>Nachstellen:</strong> Befestigungsschraube der Unterbrecherplatte etwas lösen, Platte verschieben, bis es passt, Schraube wieder anziehen und noch einmal messen.</li>
+        <li><strong>Schmierfilz</strong> mit ein paar Tropfen Öl versehen. Er schmiert den Nocken, sonst nutzt sich der Unterbrecherhebel ab.</li>
+      </ol>
+
+      <h2 id="zzp">Zündzeitpunkt einstellen</h2>
+      <ol class="steps">
+        <li><strong>Messuhr ins Kerzenloch schrauben</strong> und den oberen Totpunkt suchen: Polrad in Laufrichtung drehen, bis der Zeiger umkehrt. Messuhr dort auf null stellen.</li>
+        <li><strong>Spiel ausgleichen:</strong> Polrad etwa eine Viertelumdrehung zurückdrehen und dann wieder langsam in Laufrichtung, bis die Uhr den Wert aus der Tabelle vor OT zeigt, zum Beispiel 1,5 mm.</li>
+        <li><strong>Öffnet der Kontakt genau jetzt?</strong> Am einfachsten prüfst du das mit einem Streifen Folie zwischen den Kontakten: Er lässt sich genau im Öffnungsmoment herausziehen. Mit einer Prüflampe geht es auch, dann vorher das Kabel am Unterbrecher abklemmen.</li>
+        <li><strong>Zu früh oder zu spät?</strong> Ist der Kontakt schon offen, zündet der Motor zu früh. Ist er noch zu, zündet er zu spät.</li>
+        <li><strong>Korrigieren:</strong> Schrauben der Grundplatte lösen und die Platte verdrehen. Gegen die Laufrichtung gibt es mehr Frühzündung, in Laufrichtung mehr Spätzündung. Danach festziehen und Schritt 2 und 3 wiederholen.</li>
+        <li><strong>Kontaktabstand noch einmal prüfen.</strong> Er muss zwischen 0,35 und 0,45 mm bleiben. Dann Deckel drauf, Zündkerze rein, fertig.</li>
+      </ol>
+      <div class="tip"><strong>Ohne Messuhr:</strong> Ab Baujahr 1977 haben viele Zünder Markierungen auf Polrad, Grundplatte und Motorgehäuse. Steht der Strich am Polrad der Marke am Gehäuse gegenüber, muss der Unterbrecher gerade öffnen. Für den ersten Versuch ist die Messuhr trotzdem genauer.</div>
+
+      <h2 id="fehler">Woran du eine falsche Zündung merkst</h2>
+      <ul class="weak">
+        <li><strong>Springt warm schlecht an, wenig Leistung:</strong> Zündzeitpunkt zu spät oder Kondensator verbraucht.</li>
+        <li><strong>Motor klingelt oder wird sehr heiß:</strong> Zündzeitpunkt zu früh. Das kann bis zum Kolbenklemmer gehen.</li>
+        <li><strong>Zündung setzt ab und zu aus:</strong> verbrannte Kontakte, lose Kabel an der Grundplatte oder ein müder Kondensator.</li>
+        <li><strong>Knallt oder patscht in den Vergaser:</strong> oft zu viel Spätzündung.</li>
+      </ul>
+
+      <h2 id="quellen">Quellen</h2>
+      <ul class="src">
+        <li><a href="http://simsonmuzeum.cz/wp-content/uploads/2017/09/Betriebsanleitung_Schwalbe_alt.pdf">Betriebsanleitung Schwalbe KR51/1 (gilt auch für Star SR4-2/1)</a></li>
+        <li><a href="http://simson-roller.de/PDF/Reparaturanleitung_fuer_Simson-Fahrzeuge.pdf">Reparaturanleitung für SR4-2, SR4-3, KR51 und weitere</a></li>
+        <li><a href="http://simsonmuzeum.cz/wp-content/uploads/2017/09/Betriebsanleitung_S51_S70.pdf">Betriebsanleitung S51 und S70</a></li>
+        <li><a href="http://www.mopedfreunde-oldenburg.de/html/simson_zuendung.html">Mopedfreunde Oldenburg: Zündung, Typen und Einstellen</a></li>
+        <li><a href="https://www.simsonforum.net/garage/article/22-z%C3%BCndung-einstellen-an-der-simson-schritt-f%C3%BCr-schritt/">Simsonforum.net: Zündung einstellen Schritt für Schritt</a></li>
+        <li><a href="https://mz-und-simson.de/reparatur/daten_s50.html">mz-und-simson.de: Technische Daten S50</a></li>
+      </ul>
+      <p class="hint">Stand Dezember 2026. Fehler gefunden oder andere Erfahrung gemacht? Schreib an <a href="mailto:kontakt.ostschrauber@gmail.com">kontakt.ostschrauber@gmail.com</a>.</p>
+    </article>
+
+    <nav class="toc" aria-label="Inhalt">
+      <b>Inhalt</b>
+      <ol>
+        <li><a href="#typ">Welche Zündung</a></li>
+        <li><a href="#werte">Die Werte</a></li>
+        <li><a href="#unterbrecher">Unterbrecherabstand</a></li>
+        <li><a href="#zzp">Zündzeitpunkt</a></li>
+        <li><a href="#fehler">Fehlerbilder</a></li>
+      </ol>
+      <p class="tocback"><a href="wartung.html">Alle Wartungsarbeiten</a></p>
+    </nav>
+  </div>
+</main>
+
+<footer class="band">
+  <div class="wrap"><span>ostschrauber.de · Werkzeuge und Anleitungen für Simson-Schrauber</span><span><a href="../ueber.html">Über mich</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></span></div>
+</footer>
+</body>
+</html>
