@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simson springt nicht an: Fehler finden in 4 Schritten · ostschrauber</title>
+<meta name="description" content="Simson springt nicht an? Der Reihe nach prüfen: Bedienung, Zündfunke, Benzin, Luft und Auspuff. Mit richtigem Startablauf je Modell, Hilfe bei abgesoffenem Motor und allen Ursachen aus den Werksanleitungen.">
+<meta name="claude:search" content="Anleitung auf ostschrauber.de: Fehlersuche, wenn eine Simson nicht anspringt. Reihenfolge Bedienung, Funke, Benzin, Luft. Startablauf nach Werksanleitung je Modell (Star/KR51/1/S50 mit Startvergaser, S51/S70/KR51/2: nach drei Versuchen Starter aus und Gas leicht auf, SR50 Anlasser höchstens 5 s, 10 s Pause, unter -5 Grad kicken), abgesoffenen Motor freibekommen, Funkenprobe, Kerzenstecker mit Entstörwiderstand, Unterbrecher 0,4 mm, Elektronikzündung Masse Klemme 31, Benzinfluss am Schlauch prüfen, Tankbelüftung, Startdüse, Luftfilter, Ansauggeräuschdämpfer, Schalldämpfer, Nebenluft. Tabelle aller Ursachen mit Links. Teil der Wartungsübersicht. Mit Modellauswahl oben (im Browser gemerkt): die Schritte passen sich an Spatz, Star, Sperber, Habicht, Schwalbe KR51/1, KR51/2, S50, S51, S70 oder SR50 an, mit Hinweis, wo keine Werksangabe vorliegt.">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../css/basis.css">
+<link rel="canonical" href="https://ostschrauber.de/anleitungen/springt-nicht-an.html">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">ost<span>schrauber</span></a>
+  <nav aria-label="Hauptmenü"><a href="../anleitungen/index.html" aria-current="page">Anleitungen</a><a href="../rechner/index.html">Rechner</a><a href="../lexikon/index.html">Lexikon</a><a href="../checklisten/index.html">Checklisten</a></nav>
+</header>
+
+<section class="band hero sub">
+  <div class="wrap">
+    <p class="kicker"><span>Anleitung · Wartung · Fehlersuche</span></p>
+    <h1>Simson springt nicht an: so findest du den Fehler</h1>
+    <p>Kicken, kicken, nichts. Mit dieser Reihenfolge findest du den Fehler meist in ein paar Minuten, ganz ohne Werkstatt.</p>
+  </div>
+</section>
+
+<main class="band">
+  <div class="wrap guide">
+    <article>
+      <ul class="facts">
+        <li><small>Zeit</small><strong>5 bis 30 Min.</strong></li>
+        <li><small>Schwierigkeit</small><strong>Leicht</strong></li>
+        <li><small>Reihenfolge</small><strong>Bedienung, Funke, Benzin, Luft</strong></li>
+        <li><small>Gilt für</small><strong>alle Modelle</strong></li>
+      </ul>
+      <div class="mbox noprint"><label for="mw">Dein Moped</label><select id="mw" class="mwahl"><option value="">Alle Modelle zeigen</option><option value="spatz">Spatz SR4-1</option><option value="star">Star SR4-2</option><option value="sperber">Sperber SR4-3</option><option value="habicht">Habicht SR4-4</option><option value="kr51">Schwalbe KR51 und KR51/1</option><option value="kr512">Schwalbe KR51/2</option><option value="s50">S50</option><option value="s51">S51</option><option value="s70">S70</option><option value="sr50">SR50 Roller</option></select><span class="mnow" aria-live="polite"></span><p class="hint">Die Schritte unten passen sich deinem Moped an. Die Auswahl wird in deinem Browser gemerkt und gilt für alle Wartungsanleitungen.</p></div>
+      <div class="tip warn"><strong>Benzin und Funken vertragen sich nicht.</strong> Mach die Funkenprobe nie neben ausgelaufenem Benzin oder offenem Tank. An Steuerteil und Kabeln einer Elektronikzündung arbeitest du laut Werksanleitung nur bei stehendem Motor und ausgeschalteter Zündung, sie führt Hochspannung. Bei der Funkenprobe fasst du die Kerze nur am Stecker an.</div>
+      <div class="needbox" id="material">
+        <h3>Das brauchst du</h3>
+        <ul>
+          <li data-slot="sn-kerze" data-shop="mza"><b>Neue Zündkerze</b> zum Gegenprobieren, mit dem Wärmewert für dein Modell</li>
+          <li data-slot="sn-stecker" data-shop="mza"><b>Kerzenstecker</b>, wenn der alte keinen Funken durchlässt</li>
+          <li data-slot="sn-schluessel" data-shop="amazon"><b>Zündkerzenschlüssel</b></li>
+          <li data-slot="sn-tester" data-shop="amazon"><b>Zündfunkentester</b> oder Prüflampe, für die Fehlersuche bequemer</li>
+        </ul>
+        <p class="hint">Hier kommen bald passende Shop-Links hin. Das werden Partnerlinks, sie sind dann als Werbung gekennzeichnet.</p>
+      </div>
+      <p>Diese Anleitung gehört zur <a href="wartung.html">Wartungsübersicht</a>. Dort siehst du, was wann dran ist.</p>
+      <p>Fast immer fehlt eins von drei Dingen: Funke, Benzin oder Luft. Geh die Schritte der Reihe nach durch. Die meisten Fehler findest du schon bei Schritt 1 oder 2.</p>
+
+      <h2 id="zuerst">1. Erst die einfachen Sachen</h2>
+      <ul class="weak">
+        <li><strong>Zündung an?</strong> Schlüssel gedreht? Bei Modellen mit Kurzschlussknopf am Lenker schaltet der Knopf die Zündung ab, er darf beim Kicken also nicht gedrückt sein.</li>
+        <li><strong>Benzinhahn auf?</strong> Steht er auf zu, kommt nach ein paar Metern nichts mehr nach.</li>
+        <li><strong>Benzin im Tank?</strong> Reinschauen und am Tank wackeln. Ist kaum noch etwas drin, den Hahn auf Reserve stellen.</li>
+        <li><strong>Leerlauf drin?</strong></li>
+        <li><strong>Startvergaser richtig benutzt?</strong> Kalt mit gezogenem Starthebel, warm ohne. Wie es bei deinem Modell geht, steht direkt darunter.</li>
+      </ul>
+
+      <h2 id="starten">So startet deine Simson richtig</h2>
+<div class="mvs"><div class="mv" data-m="spatz star sperber habicht kr51 s50"><b class="ml">Spatz, Star, Sperber, Habicht, Schwalbe KR51 und KR51/1, S50:</b> Benzinhahn öffnen, Zündung einschalten, Leerlauf prüfen, Starthebel für den Startvergaser ziehen und den Kickstarter durchtreten. Läuft der Motor, etwas Gas geben und den Starthebel zurückstellen. Ist der Motor warm oder das Wetter warm, geht es oft ohne Starthilfe. Bleibt der Startvergaser zu lange an, säuft der Motor ab.</div><div class="mv" data-m="s51 s70 kr512"><b class="ml">S51, S70, Schwalbe KR51/2:</b> Leerlauf einlegen, Zündung einschalten (bei Modellen ohne Zündschalter entfällt das), Starthebel nach rechts ziehen, Gasgriff zu lassen und kicken. Nach drei erfolglosen Versuchen den Startvergaser ausschalten, den Gasgriff leicht öffnen und noch einmal kicken. Läuft der Motor, den Startvergaser wieder ausschalten. Warm startest du ohne Startvergaser. Für die KR51/2 haben wir keine eigene Werksanleitung, sie hat den gleichen Motor wie die S51.</div><div class="mv" data-m="sr50"><b class="ml">SR50:</b> Leerlauf einlegen (sonst dreht der Anlasser wegen der Sicherheitsschaltung nicht), Zündung einschalten, Starthebel nach rechts ziehen, Gasgriff zu, auf dem Kippständer kicken oder den Anlasser drücken. Den Anlasser höchstens 5 Sekunden drücken und vor dem nächsten Versuch 10 Sekunden warten. Unter minus 5 Grad lieber kicken. Nach drei erfolglosen Versuchen Startvergaser aus, Gas etwas auf, noch einmal. Läuft der Motor, Startvergaser wieder aus. Warm ohne Startvergaser.</div></div>      <div class="tip"><strong>Benzinhahn beim Abstellen immer zudrehen.</strong> Die Werksanleitung für Star und Schwalbe KR51/1 warnt: Sonst kann es Schwierigkeiten beim nächsten Start geben und im schlimmsten Fall einen Motorschaden.</div>
+
+      <h2 id="abgesoffen">Abgesoffen?</h2>
+      <p>Riecht es stark nach Benzin und die Kerze ist nass, hat der Motor zu viel Sprit bekommen. Meist lag es an einem zu lange gezogenen Starthebel.</p>
+      <ol class="steps">
+        <li><strong>Startvergaser aus</strong>, Gasgriff leicht öffnen und ein paar Mal kicken. Die Werksanleitungen der S51 und des SR50 nennen das für den Fall, dass der Motor nach drei Versuchen nicht anspringt.</li>
+        <li><strong>Hilft das nicht:</strong> Zündkerze herausschrauben, trocken wischen oder eine neue nehmen.</li>
+        <li><strong>Mit herausgeschraubter Kerze und ausgeschalteter Zündung</strong> ein paarmal kicken, damit der überschüssige Sprit aus dem Zylinder kommt. Das ist ein bewährter Schraubertipp, nicht aus der Werksanleitung.</li>
+        <li><strong>Kerze wieder rein</strong> und ohne Startvergaser starten.</li>
+      </ol>
+
+      <h2 id="funke">2. Kommt ein Funke?</h2>
+      <p>Kerze raus, in den Stecker stecken, mit dem Gewinde an blankes Metall am Motor halten, Zündung einschalten und kicken. Wie die Funkenprobe genau geht, steht in der Anleitung <a href="zuendkerze.html#kein-funke">Zündkerze prüfen</a>.</p>
+      <ul class="weak">
+        <li><strong>Kein Funke:</strong> zuerst eine neue Kerze probieren. Dann den Kerzenstecker, denn der Entstörwiderstand darin kann kaputt sein. Dann die Zündleitung: Sitzt sie fest, ist sie beschädigt?</li>
+        <li><strong>Schwacher Funke:</strong> Kerze verschmutzt oder Elektrodenabstand falsch. Er soll 0,4 mm sein.</li>
+        <li><strong>Immer noch nichts:</strong> Es liegt an der Zündung.</li>
+      </ul>
+<div class="mvs"><div class="mv" data-m="spatz star sperber habicht kr51"><b class="ml">Spatz, Star, Sperber, Habicht, Schwalbe KR51 und KR51/1:</b> Mit Unterbrecherzündung ist der Unterbrecher oft schuld: verölt oder verbrannt. Kontakte reinigen und den Abstand auf 0,4 mm stellen, siehe <a href="zuendung.html#unterbrecher">Zündung einstellen</a>.</div><div class="mv" data-m="s50 s51 s70 kr512 sr50"><b class="ml">S50, S51, S70, Schwalbe KR51/2, SR50:</b> Mit Unterbrecher: Kontakte reinigen und auf 0,4 mm stellen, siehe <a href="zuendung.html#unterbrecher">Zündung einstellen</a>. Mit Elektronikzündung (kein Unterbrecher, welche Zündung du hast, steht unter <a href="zuendung.html#typ">Zündung</a>): alle Kabelverbindungen der Zündung prüfen, besonders die Masseleitung von Klemme 31 am Steuerteil. Hilft das nicht, braucht die Fehlersuche Messgeräte.</div></div>
+      <h2 id="benzin">3. Kommt Benzin an?</h2>
+      <p>Ist der Funke da, prüfst du den Sprit. Zieh bei geöffnetem Benzinhahn den Schlauch am Vergaser ab und halte ihn in ein Glas. Es muss gleichmäßig laufen. Danach Hahn zu und Schlauch wieder drauf.</p>
+      <ul class="weak">
+        <li><strong>Kommt nichts oder nur wenig:</strong> Sieb im Benzinhahn und die Bohrungen sind zu. Wie du sie sauber machst, steht unter <a href="benzinhahn.html">Benzinhahn reinigen</a>.</li>
+        <li><strong>Läuft erst und dann nicht mehr:</strong> Oft ist die Tankbelüftung im Deckel zu. Die Werksanleitung sagt, du sollst sie kontrollieren. Ein einfacher Test aus der Praxis: Deckel kurz öffnen und noch einmal probieren.</li>
+        <li><strong>Benzin kommt an, Kerze bleibt trotzdem trocken:</strong> Der Vergaser ist verschmutzt oder hat Wasser. Die Werksanleitung nennt zuerst die Startdüse und den Startvergaser, also den Starterkolben mit dem Starterzug. Wie du ihn reinigst, steht unter <a href="vergaser.html">Vergaser reinigen und einstellen</a>.</li>
+      </ul>
+
+      <h2 id="luft">4. Luft und Auspuff</h2>
+      <ul class="weak">
+        <li><strong>Luftfilter dicht:</strong> Der Motor bekommt zu wenig Luft. <a href="luftfilter.html">Luftfilter reinigen</a>.</li>
+        <li><strong>Ansaugweg verstopft:</strong> Den Ansauggeräuschdämpfer ansehen, so steht es in der Werksanleitung.</li>
+        <li><strong>Auspuff zu:</strong> Ein mit Ölkohle zugesetzter Schalldämpfer bremst den Motor bis zum Stillstand. <a href="auspuff.html">Auspuff reinigen</a>.</li>
+        <li><strong>Nebenluft:</strong> Saugt der Motor an einer undichten Stelle Luft, läuft er schlecht oder gar nicht. Die Werksanleitung schickt dich dafür in die Werkstatt.</li>
+      </ul>
+
+      <h2 id="tabelle">Alle Ursachen auf einen Blick</h2>
+      <div class="scroll"><table><thead><tr><th>Ursache</th><th>Was hilft</th><th>Anleitung</th></tr></thead><tbody><tr><td>Zündung aus</td><td>Zündung einschalten</td><td>oben, Schritt 1</td></tr><tr><td>Benzinhahn zu, Tank leer</td><td>Hahn öffnen, tanken</td><td>oben, Schritt 1</td></tr><tr><td>Sieb im Benzinhahn oder Bohrungen verstopft</td><td>Hahn und Siebe reinigen, Tankbelüftung prüfen</td><td><a href="benzinhahn.html">Benzinhahn</a></td></tr><tr><td>Vergaser verschmutzt oder Wasser darin</td><td>Startdüse reinigen, Startvergaser prüfen</td><td><a href="vergaser.html">Vergaser</a></td></tr><tr><td>Zündleitung lose oder beschädigt</td><td>Befestigen oder erneuern</td><td>oben, Schritt 2</td></tr><tr><td>Kerzenstecker defekt (Entstörwiderstand)</td><td>Stecker tauschen</td><td><a href="zuendkerze.html#kein-funke">Zündkerze</a></td></tr><tr><td>Zündkerze verschmutzt, lose oder gerissen</td><td>Reinigen, auf 0,4 mm stellen, festziehen oder tauschen</td><td><a href="zuendkerze.html">Zündkerze</a></td></tr><tr><td>Unterbrecher verölt oder verbrannt</td><td>Kontakte reinigen, auf 0,4 mm stellen</td><td><a href="zuendung.html">Zündung</a></td></tr><tr><td>Elektronikzündung: schlechte Masse</td><td>Kabel und Masse an Klemme 31 prüfen</td><td>oben, Schritt 2</td></tr><tr><td>Luftfilter oder Ansaugweg zu</td><td>Reinigen</td><td><a href="luftfilter.html">Luftfilter</a></td></tr><tr><td>Schalldämpfer verstopft</td><td>Zerlegen und reinigen</td><td><a href="auspuff.html">Auspuff</a></td></tr><tr><td>Motor zieht Nebenluft</td><td>Werkstatt</td><td>–</td></tr></tbody></table></div>
+      <p>Die Ursachen stammen aus den Störungstabellen der Werksanleitungen für Star und Schwalbe KR51/1, S51 und S70 sowie SR50. Die Anleitung für Star und Schwalbe gilt auch für den Habicht und hat eine kurze Ergänzung zur S50. Für Spatz, Sperber und KR51/2 haben wir keine eigene Anleitung, die Motoren sind aber ähnlich aufgebaut.</p>
+
+      <h2 id="quellen">Quellen</h2>
+      <ul class="src">
+        <li><a href="http://simsonmuzeum.cz/wp-content/uploads/2017/09/Betriebsanleitung_Schwalbe_alt.pdf">Betriebsanleitung Schwalbe KR51/1 (gilt auch für Star SR4-2/1 und Habicht SR4-4, mit Ergänzung zur S50)</a></li>
+        <li><a href="http://simsonmuzeum.cz/wp-content/uploads/2017/09/Betriebsanleitung_S51_S70.pdf">Betriebsanleitung S51 und S70</a></li>
+        <li><a href="https://simsonmuzeum.cz/wp-content/uploads/2017/09/Betriebsanleitung_SR50_SR80.pdf">Betriebsanleitung SR50 und SR80</a></li>
+      </ul>
+      <p class="hint">Stand Dezember 2026. Fehler gefunden oder andere Erfahrung gemacht? Schreib an <a href="mailto:kontakt.ostschrauber@gmail.com">kontakt.ostschrauber@gmail.com</a>.</p>
+    </article>
+
+    <nav class="toc" aria-label="Inhalt">
+      <details class="tocd" open>
+      <summary>Inhalt</summary>
+      <ol>
+        <li><a href="#zuerst">Die einfachen Sachen</a></li>
+        <li><a href="#starten">Richtig starten</a></li>
+        <li><a href="#abgesoffen">Abgesoffen?</a></li>
+        <li><a href="#funke">Funke</a></li>
+        <li><a href="#benzin">Benzin</a></li>
+        <li><a href="#luft">Luft und Auspuff</a></li>
+        <li><a href="#tabelle">Alle Ursachen</a></li>
+      </ol>
+      <p class="tocback"><a href="wartung.html">Alle Wartungsarbeiten</a></p>
+      </details>
+    </nav>
+  </div>
+</main>
+
+<footer class="band">
+  <div class="wrap"><span>ostschrauber.de · Werkzeuge und Anleitungen für Simson-Schrauber</span><span><a href="../ueber.html">Über mich</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></span></div>
+</footer>
+<script src="modell.js" defer></script>
+<script>if(matchMedia("(max-width:960px)").matches)document.querySelectorAll("details.tocd").forEach(function(d){d.open=false;d.addEventListener("click",function(e){if(e.target.closest("a"))d.open=false})})</script>
+<script>if(/(^|\.)ostschrauber\.de$/.test(location.hostname)){var g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.setAttribute("data-goatcounter","https://ostschrauber.goatcounter.com/count");document.head.appendChild(g)}</script>
+</body>
+</html>
