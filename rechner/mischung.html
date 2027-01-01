@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Simson Mischungsrechner: 1:50 oder 1:33, wie viel Öl in den Tank? · ostschrauber</title>
-<meta name="description" content="Wie viel Zweitaktöl kommt in den Simson-Tank? Modell und Liter wählen, der Rechner zeigt die Ölmenge für 1:50 oder 1:33. Mit Motornummer-Check für Nadellager und Einfahrhinweis.">
-<meta name="claude:search" content="Mischungsrechner für Simson-Zweitakter: Modell und Benzinmenge wählen, und ein Messbecher zeigt, wie viel Zweitaktöl hinein muss. Mit Werksangaben 1:33 oder 1:50 je nach Motorreihe, Einfahr-Hinweis, Umkehrrechnung von Öl zu Benzin und Spickzettel-Tabelle. Werkstatt-Werkzeug im Stil eines Messbechers an der Zapfsäule.">
+<title>Simson Mischungsrechner: 1:50, 1:33 oder 1:25, wie viel Öl in den Tank? · ostschrauber</title>
+<meta name="description" content="Wie viel Zweitaktöl kommt in den Simson-Tank? Modell und Liter wählen, der Rechner zeigt die Ölmenge für 1:50, 1:33 oder 1:25. Mit Motornummer-Check für Nadellager und Einfahrhinweis.">
+<meta name="claude:search" content="Mischungsrechner für Simson-Zweitakter: Modell und Benzinmenge wählen, und ein Messbecher zeigt, wie viel Zweitaktöl hinein muss. Mit Werksangaben 1:25, 1:33 oder 1:50 je nach Motorreihe, Einfahr-Hinweis, Umkehrrechnung von Öl zu Benzin und Spickzettel-Tabelle. Werkstatt-Werkzeug im Stil eines Messbechers an der Zapfsäule.">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>
 /* VOICE: Werkstatt-Kumpel, knapp, ehrlich
@@ -96,7 +96,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <section class="band hero">
   <div class="wrap">
     <h1>Mischungsrechner: Wie viel Öl kommt in den Sprit?</h1>
-    <p>Modell wählen, Benzinmenge eintragen, fertig. Der Rechner kennt die Werksangabe für deine Simson, 1:33 oder 1:50, und sagt dir die Ölmenge auf den Milliliter.</p>
+    <p>Modell wählen, Benzinmenge eintragen, fertig. Der Rechner kennt die Werksangabe für deine Simson, 1:50, 1:33 oder bei den ganz alten 1:25, und sagt dir die Ölmenge auf den Milliliter.</p>
   </div>
 </section>
 
@@ -170,7 +170,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
         <h3>Das passende Mischöl</h3>
         <div class="chips" id="oilTabs" role="tablist" aria-label="Ölsorte"></div>
         <div id="oilPanel" role="tabpanel" style="margin-top:10px"></div>
-        <p style="margin:8px 0">Für eine Tankfüllung von 8,5 Litern brauchst du bei deinem Verhältnis rund <strong id="oilTank">170 ml</strong>, ein Liter Öl reicht also für etwa <strong id="oilFills">6</strong> Tankfüllungen.</p>
+        <p style="margin:8px 0">Für 8,5 Liter Benzin brauchst du bei deinem Verhältnis rund <strong id="oilTank">170 ml</strong>, ein Liter Öl reicht also für etwa <strong id="oilFills">6</strong> Füllungen mit 8,5 Litern.</p>
         <a class="btn shop" href="#" id="shopLink" rel="sponsored nofollow">Im Shop ansehen</a>
         <p class="hint" id="adNote">Shop-Links folgen in Kürze. Hinweis: Das werden Partnerlinks (Werbung). Kaufst du darüber, bekommen wir eine kleine Provision, für dich ändert sich der Preis nicht.</p>
       </div>
@@ -192,13 +192,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     </div>
     <div>
       <h2>Welches Verhältnis braucht meine Simson?</h2>
-      <p>Es hängt am <strong>Motor</strong>, nicht am Fahrzeug. Die älteren Motoren der <strong>M53-Reihe</strong> (Spatz, Star, Sperber, Habicht, Schwalbe KR51 und KR51/1) bekommen ab Werk <strong>1:33</strong>. Sonderfall <strong>S50</strong>: Ihr Motor M53/2 gehört auch zur M53-Reihe, hatte aber laut erfahrenen Schraubern schon ab Werk 1975 Nadellager und bekommt deshalb 1:50 (manche Quellen nennen erst 1978). Die Motoren der <strong>M500-Reihe</strong> ab etwa 1980 (S51, S53, S70, S83, KR51/2, SR50, SR80) bekommen <strong>1:50</strong>.</p>
+      <p>Es hängt am <strong>Motor</strong>, nicht am Fahrzeug. Die älteren Motoren der <strong>M53-Reihe</strong> (Spatz, Star, Sperber, Habicht, Schwalbe KR51 und KR51/1) bekommen ab Werk <strong>1:33</strong>. Sonderfall <strong>S50</strong>: Ihr Motor M53/2 gehört auch zur M53-Reihe, hatte aber laut erfahrenen Schraubern schon ab Werk 1975 Nadellager und bekommt deshalb 1:50 (manche Quellen nennen erst 1978). Die Motoren der <strong>M500-Reihe</strong> ab etwa 1980 (S51, S53, S70, S83, KR51/2, SR50, SR80) bekommen <strong>1:50</strong>. Die frühen Sömmerda-Motoren von SR1, SR2 und KR50 bekommen <strong>1:25</strong> oder <strong>1:33</strong>, je nach Modell und Öl.</p>
       <p><strong>Wichtig:</strong> Ab bestimmten Motornummern hat Simson auch in der M53-Reihe Nadellager verbaut, und dann gehört 1:50 in den Tank. Trag oben einfach deine Motornummer ein, der Rechner prüft das für dich. Weißt du sie nicht, bleib bei 1:33. Zu wenig Öl kann einen Kolbenklemmer geben.</p>
       <table><thead><tr><th>Motor</th><th class="n">Nadellager ab Nr.</th></tr></thead><tbody>
       <tr><td>M52 (Spatz)</td><td class="n">1660529</td></tr><tr><td>M53/1 KF (Star, Schwalbe Fußschaltung)</td><td class="n">1900508</td></tr><tr><td>M53/1 KH (Schwalbe Handschaltung)</td><td class="n">0299554</td></tr><tr><td>M53/11 AR (Schwalbe Halbautomatik)</td><td class="n">0540333</td></tr><tr><td>M54 KF (Sperber)</td><td class="n">2081449</td></tr><tr><td>M54/11 (Habicht)</td><td class="n">2228851</td></tr></tbody></table>
       <p class="hint">Nach Baujahr lässt sich das leider nicht sicher sagen, weil Motoren oft getauscht wurden und die Umstellung je Motortyp zu einer anderen Zeit kam. Die Motornummer ist der verlässliche Weg.</p>
-      <p><strong>Einfahren:</strong> In den ersten rund 500 km generell 1:33, bei M53-Motoren bis Baujahr 02/1975 sogar 1:25.</p>
-      <p class="src">Quellen: <a href="https://www.schwalbepilot.de/faqg2.html">Schwalbepilot, Gemisch</a> und <a href="https://www.schwalbennest.de/article/12-welches-benzin-muss-meine-simson-tanken/">Schwalbennest, Welches Benzin muss meine Simson tanken?</a> (mit Motornummern); S50 nach <a href="https://www.schwalbennest.de/simson/thread/107818-s50-b-1-33-oder-1-50/">Schwalbennest-Forum</a>. Für SR1, SR2 und KR50 haben wir noch keine sichere Werksangabe gefunden. Hast du die Betriebsanleitung? Schreib uns.</p>
+      <p><strong>Einfahren:</strong> In den ersten rund 500 km generell 1:33. Bei M53-Motoren bis Baujahr 02/1975 und bei den Sömmerda-Motoren von SR1, SR2 und KR50 sogar 1:25.</p>
+      <p class="src">Quellen: <a href="https://www.schwalbepilot.de/faqg2.html">Schwalbepilot, Gemisch</a> und <a href="https://www.schwalbennest.de/article/12-welches-benzin-muss-meine-simson-tanken/">Schwalbennest, Welches Benzin muss meine Simson tanken?</a> (mit Motornummern); S50 nach <a href="https://www.schwalbennest.de/simson/thread/107818-s50-b-1-33-oder-1-50/">Schwalbennest-Forum</a>. SR1 nach <a href="https://de.wikipedia.org/wiki/Simson_SR1">Wikipedia</a> und <a href="http://www.mopedfreunde-oldenburg.de/html/simson_sr1.html">Mopedfreunde Oldenburg</a>, SR2E nach der <a href="http://simsonmuzeum.cz/wp-content/uploads/2017/09/Betriebsanleitung_fuer_den_SR2E.pdf">Betriebsanleitung</a>, KR50 nach <a href="http://www.mopedfreunde-oldenburg.de/html/simson_kr50.html">Mopedfreunde Oldenburg</a>. Für den KR50 fehlt uns noch die Werksanleitung. Hast du sie? Schreib uns.</p>
     </div>
   </div>
 </section>
@@ -211,9 +211,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 {
 // r = Werksverhältnis, e = Motorreihe, u = nicht sicher belegt
 const MODELS=[
- {id:"sr1",g:"Frühe Mopeds",name:"SR1",r:33,e:"Sömmerda-Motor",u:1},
- {id:"sr2",g:"Frühe Mopeds",name:"SR2 / SR2E",r:33,e:"Sömmerda-Motor",u:1},
- {id:"kr50",g:"Frühe Mopeds",name:"KR50 (Kleinroller)",r:33,e:"Sömmerda-Motor",u:1},
+ {id:"sr1",g:"Frühe Modelle",name:"SR1",r:25,ri:25,e:"Sömmerda-Motor",x:"Quelle: Werksdaten nach Wikipedia und Mopedfreunde Oldenburg."},
+ {id:"sr2",g:"Frühe Modelle",name:"SR2 / SR2E",r:33,ri:25,e:"Sömmerda-Motor",x:"Laut Betriebsanleitung SR2E gilt 1:33 mit Zweitaktöl nach 500 km Einfahren. Mit normalem Motorenöl und zum Einfahren 1:25."},
+ {id:"kr50",g:"Frühe Modelle",name:"KR50 (Kleinroller)",r:33,ri:25,e:"Sömmerda-Motor",x:"Zum Einfahren 1:25.",u:1},
  {id:"sr41",g:"Vogelserie",name:"Spatz (SR4-1)",r:33,e:"M52",eng:[["M52 (Spatz)","1660529"]]},
  {id:"sr42",g:"Vogelserie",name:"Star (SR4-2)",r:33,e:"M53 KF / M53/1 KF",eng:[["M53/1 KF (Star)","1900508"]]},
  {id:"sr43",g:"Vogelserie",name:"Sperber (SR4-3)",r:33,e:"M54 KF",eng:[["M54 KF (Sperber)","2081449"]]},
@@ -254,7 +254,7 @@ function engInfo(){const m=cur(),R=$("engRes");if(!m.eng){$("needleBox").hidden=
  else if(nd==="len"){R.className="nres warn";R.textContent=`Die Nummer sollte ${e[1].length} Ziffern haben. Bitte nochmal nachschauen. Bis dahin 1:33.`}
  else if(nd){R.className="nres ok";R.textContent=`Nadellager-Motor (ab ${e[1]}): 1:50 ist richtig.`}
  else{R.className="nres warn";R.textContent=`Kein Nadellager (Nadellager erst ab ${e[1]}): bleib bei 1:33.`}}
-function modelRatio(){return $("runin").checked?33:baseRatio()}
+function modelRatio(){return $("runin").checked?Math.min(cur().ri||33,baseRatio()):baseRatio()}
 function calc(){
  const m=cur(),r=num("ratio");
  $("modelHint").textContent=m.id==="own"?"Wähl unten dein Verhältnis.":`Motor: ${m.e}. Werksangabe 1:${m.r}`+(m.eng?", mit Nadellager 1:50.":".")+(m.x?" "+m.x:"")+(m.u?" Für dieses Modell nicht sicher belegt, im Zweifel lieber fetter mischen.":"");
@@ -267,10 +267,10 @@ function calc(){
  const need=Math.max(oil*1.15,100);MAXML=need<=250?250:need<=500?500:Math.ceil(need/250)*250;drawScale();
  const y=yOf(oil);$("oilRect").setAttribute("y",y);$("oilRect").setAttribute("height",334-y);$("oilTop").setAttribute("y",y-2);$("mark").setAttribute("transform",`translate(0 ${y-334})`);
  const N=$("note"),br=baseRatio();engInfo();
- if($("runin").checked){N.className="note warn";N.innerHTML="<strong>Einfahren</strong>In den ersten rund 500 km 1:33, bei M53-Motoren bis 02/1975 sogar 1:25. Keine Vollgas-Fahrten am Stück."}
- else if(m.id!=="own"&&r>br+0.5){N.className="note warn";N.innerHTML=`<strong>Magerer als Werk</strong>Für deine ${m.name} gilt 1:${br}. Weniger Öl kann zum Kolbenklemmer führen.`+(m.eng&&br===33?" Hat dein Motor Nadellager? Prüf oben die Motornummer.":"")}
- else if(m.id!=="own"&&r<br-0.5){N.className="note ok";N.innerHTML=`<strong>Fetter als Werk</strong>Etwas mehr Öl schadet dem Motor nicht, qualmt aber mehr und verrußt Kerze und Auspuff schneller. Für deine ${m.name} gilt 1:${br}.`}
- else{N.className="note ok";N.innerHTML=`<strong>Passt</strong>`+(m.id==="own"?"Eigenes Verhältnis eingestellt.":`1:${br} für deine ${m.name}`+(m.eng?(br===50?" mit Nadellager-Motor.":" ohne Nadellager."):"."))}
+ if($("runin").checked){N.className="note warn";N.innerHTML="<strong>Einfahren</strong>"+(r>modelRatio()+0.5?"Dein Verhältnis ist magerer als 1:"+modelRatio()+". Zum Einfahren lieber mehr Öl. ":"")+(m.ri?"Für dein Modell gilt in den ersten rund 500 km 1:"+m.ri+".":"In den ersten rund 500 km 1:33, bei M53-Motoren bis 02/1975 sogar 1:25.")+" Keine Vollgas-Fahrten am Stück."}
+ else if(m.id!=="own"&&r>br+0.5){N.className="note warn";N.innerHTML=`<strong>Magerer als Werk</strong>Für das Modell ${m.name} gilt 1:${br}. Weniger Öl kann zum Kolbenklemmer führen.`+(m.eng&&br===33?" Hat dein Motor Nadellager? Prüf oben die Motornummer.":"")}
+ else if(m.id!=="own"&&r<br-0.5){N.className="note ok";N.innerHTML=`<strong>Fetter als Werk</strong>Etwas mehr Öl schadet dem Motor nicht, qualmt aber mehr und verrußt Kerze und Auspuff schneller. Für das Modell ${m.name} gilt 1:${br}.`}
+ else{N.className="note ok";N.innerHTML=`<strong>Passt</strong>`+(m.id==="own"?"Eigenes Verhältnis eingestellt.":`1:${br} gilt für das Modell ${m.name}`+(m.eng?(br===50?" mit Nadellager-Motor.":" ohne Nadellager."):"."))}
  {const ref=8.5,o=ref*1000/r;$("oilTank").textContent=`${fmt(Math.round(o/5)*5,0)} ml`;$("oilFills").textContent=fmt(Math.floor(1000/o),0)}
  $("tbl").innerHTML=[1,2,3,5,6,8.5,10].map(l=>`<tr${mode==="fuel"&&Math.abs(l-fuel)<0.01?' class="hl"':""}><td>${fmt(l,l%1?1:0)} l</td>${[25,33,50].map(x=>`<td class="n">${fmt(l*1000/x,0)} ml</td>`).join("")}</tr>`).join("");
  $("tblIntro").textContent="Ölmenge in ml je Benzinmenge. Zum Ausdrucken oder Abfotografieren.";

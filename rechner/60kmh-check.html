@@ -181,9 +181,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 const $=id=>document.getElementById(id);
 // kind: kkr = DDR-Kleinkraftrad/Moped (bis 50 ccm, Klasse AM), lkr = Leichtkraftrad (Klasse A1)
 const MODELS=[
- {g:"Frühe Mopeds",id:"sr1",n:"SR1",kind:"kkr",v:45},
- {g:"Frühe Mopeds",id:"sr2",n:"SR2 / SR2E",kind:"kkr",v:45},
- {g:"Frühe Mopeds",id:"kr50",n:"KR50 (Roller)",kind:"kkr",v:50},
+ {g:"Frühe Modelle",id:"sr1",n:"SR1",kind:"kkr",v:45},
+ {g:"Frühe Modelle",id:"sr2",n:"SR2 / SR2E",kind:"kkr",v:45},
+ {g:"Frühe Modelle",id:"kr50",n:"KR50 (Roller)",kind:"kkr",v:50},
  {g:"Vogelserie",id:"spatz",n:"Spatz (SR4-1)",kind:"kkr",v:50},
  {g:"Vogelserie",id:"star",n:"Star (SR4-2)",kind:"kkr",v:60},
  {g:"Vogelserie",id:"sperber",n:"Sperber (SR4-3)",kind:"lkr",v:75},
@@ -253,7 +253,7 @@ let lastText="";
 function run(){
  st.model=$("model").value;st.land=$("land").value;
  const m=MODELS.find(x=>x.id===st.model);
- const why=[],steps=[];let status="go",head="",sign="60";
+ const why=[],steps=[];let status="go",head="",sign="60",pillTxt="";
  const worse=s=>{if(rank[s]>rank[status])status=s};
  const needLand=m.kind!=="lkr"&&st.papers!=="ddr";
  const needDate=!!(m.late||m.kind==="other");
@@ -283,9 +283,10 @@ function run(){
  } else {
   const vmax=Math.min(60,m.v);sign=String(vmax);
   // 1. date
-  if(st.date==="after"){worse("no");sign="45";
-   why.push("Das Moped kam erst nach dem 28.02.1992 in Verkehr. Dann gelten die heutigen Regeln: 45 km/h, bei Erstzulassung bis Ende 2001 auch 50 km/h.");
-   head="Hier gelten 45 km/h, nicht 60";steps.push("So fahren, wie es in deinen Papieren steht, also mit 45 oder 50 km/h. Eine 60 lässt sich für dieses Moped nicht eintragen.");}
+  if(st.date==="after"){worse("no");pillTxt="Keine 60";sign=m.late?"50":"45";
+   why.push("Das Moped kam erst nach dem 28.02.1992 in Verkehr. Dann gilt die 60-km/h-Regel nicht. Es darf so schnell fahren, wie in den Papieren steht: 45 km/h, bei Erstzulassung bis Ende 2001 auch 50 km/h.");
+   if(m.late)why.push(`Die nach 1992 gebauten ${m.n} sind ab Werk auf 50 km/h ausgelegt.`);
+   head=m.late?"Bis 50 km/h laut Papieren, keine 60":"Hier gelten 45 km/h, nicht 60";steps.push("So fahren, wie es in deinen Papieren steht, also mit 45 oder 50 km/h. Eine 60 lässt sich für dieses Moped nicht eintragen, auch nicht mit einem anderen Zylinder.");}
   else if(st.date==="unknown"){worse("maybe");if(sign==="60")sign="?";
    why.push("Entscheidend ist, ob es bis zum 28.02.1992 erstmals zugelassen war. Das ist noch offen.");
    steps.push("Datum der ersten Zulassung in den Papieren suchen. Ohne Papiere klärt das eine Anfrage beim Kraftfahrt-Bundesamt.");}
@@ -319,7 +320,8 @@ function run(){
   // 4. licence
   if(st.lic==="mofa"||st.lic==="none"){worse("no");why.push("Für ein Kleinkraftrad brauchst du mindestens Klasse AM. Die gibt es ab 15.");steps.unshift("Führerschein Klasse AM machen.");head=head||"Erst den Führerschein machen"}
   else why.push(st.lic==="am"?"Klasse AM reicht für dieses Moped.":"Dein Führerschein schließt Klasse AM ein, das reicht.");
-  steps.push("Gültiges Versicherungskennzeichen dranschrauben. Es wechselt jedes Jahr zum 1. März.");
+  if(st.date==="after")steps.push("Welches Kennzeichen dein Moped braucht, klärt die Zulassungsbehörde anhand der Papiere.");
+  else steps.push("Gültiges Versicherungskennzeichen dranschrauben. Es wechselt jedes Jahr zum 1. März.");
   if(!head){
    if(status==="go")head=vmax===60?"Ja, 60 km/h sind erlaubt":`Ja, erlaubt, bis ${vmax} km/h laut Werk`;
    else head=st.papers==="foreign"?"60 möglich, mit Gutachten":st.papers==="none"?"Erst Papiere besorgen":st.papers==="de45"?"60 möglich, aber noch nicht eingetragen":"Wahrscheinlich ja, aber prüf das noch";
@@ -328,7 +330,7 @@ function run(){
  if(status==="go"&&!steps.length)steps.push("Nichts weiter, viel Spaß beim Fahren.");
  $("signNum").textContent=sign;
  $("signNum").setAttribute("font-size",sign.length>2?"80":"92");
- const pill=$("pill");pill.className="pill "+status;pill.textContent={go:"Passt",maybe:"Noch offen",no:"Nicht erlaubt"}[status];
+ const pill=$("pill");pill.className="pill "+status;pill.textContent=pillTxt||{go:"Passt",maybe:"Noch offen",no:"Nicht erlaubt"}[status];
  $("head").textContent=head;
  $("why").innerHTML=why.map(t=>`<li>${t}</li>`).join("");
  $("steps").innerHTML=steps.map(t=>`<li>${t}</li>`).join("");
